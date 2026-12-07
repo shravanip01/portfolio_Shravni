@@ -1,14 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": null,
-  "outputDirectory": ".",
-  "rewrites": [
-    {
-      "source": "/",
-      "destination": "/premium-aesthetic-portfolio.html"
-    }
-  ],
+  "installCommand": "",
+  "buildCommand": "mkdir -p _site && cp premium-aesthetic-portfolio.html _site/index.html && cp -r public/* _site/ 2>/dev/null || true",
+  "outputDirectory": "_site",
   "headers": [
     {
       "source": "/(.*)",
