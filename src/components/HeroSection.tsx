@@ -1,248 +1,340 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowDownRight, Download, Mail, X } from 'lucide-react';
-import { useState } from 'react';
-import { portfolioConfig } from '../config/portfolio';
-import { DeveloperTerminal } from './DeveloperTerminal';
-import { NeuralBackground } from './NeuralBackground';
-import { NeuralSphere } from './NeuralSphere';
-import { GitHubIcon, LinkedInIcon } from './SocialIcons';
+import { useEffect, useState } from 'react';
+import { ArrowDownRight, ArrowRight, Sparkles } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { usePortfolio } from '../context/ThemeContext';
+import { useMotionPreset } from './EditorialUI';
 
 export function HeroSection() {
-  const { profile, contact } = portfolioConfig;
-  const [showResumeNotice, setShowResumeNotice] = useState(false);
+  const { config, design } = usePortfolio();
+  const motionPreset = useMotionPreset();
+  const { personal } = config;
 
-  const handleExploreProjects = () => {
-    const el = document.getElementById('projects');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const roles = personal.typingRoles;
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [displayedText, setDisplayedText] = useState(roles[0] ?? '');
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    if (!roles.length) return;
+    const currentRole = roles[roleIndex % roles.length];
+
+    const speed = isDeleting ? 38 : 68;
+    const pauseBeforeDelete = 1900;
+
+    if (!isDeleting && displayedText === currentRole) {
+      const pause = setTimeout(() => setIsDeleting(true), pauseBeforeDelete);
+      return () => clearTimeout(pause);
     }
-  };
 
-  const handleResumeClick = () => {
-    if (profile.isResumePlaceholder || !profile.resumeUrl) {
-      setShowResumeNotice(true);
+    if (isDeleting && displayedText === '') {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % roles.length);
       return;
     }
-    const link = document.createElement('a');
-    link.href = profile.resumeUrl;
-    link.download = 'Varad_Patil_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+
+    const timer = setTimeout(() => {
+      setDisplayedText((prev) =>
+        isDeleting
+          ? currentRole.slice(0, prev.length - 1)
+          : currentRole.slice(0, prev.length + 1)
+      );
+    }, speed);
+
+    return () => clearTimeout(timer);
+  }, [displayedText, isDeleting, roleIndex, roles]);
 
   return (
     <section
-      id="home"
-      className="relative flex min-h-screen items-center overflow-hidden pt-20 pb-16 sm:pt-24 sm:pb-20"
+      id="hero"
+      className="relative min-h-[92vh] flex items-center pt-28 pb-20 overflow-hidden bg-editorial-dots"
     >
-      {/* Subtle ambient background & AI neural network */}
-      <div className="bg-subtle-grid pointer-events-none absolute inset-0 opacity-50" />
-      <NeuralBackground />
-      <div className="pointer-events-none absolute -top-40 left-1/4 h-96 w-96 rounded-full bg-[#6366F1]/10 blur-[120px]" />
-      <div className="pointer-events-none absolute bottom-0 right-1/5 h-80 w-80 rounded-full bg-[#A855F7]/10 blur-[120px]" />
+      {/* Subtle Ambient Soft Glows */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full blur-3xl opacity-45"
+        style={{ backgroundColor: 'var(--bg-accent-soft)' }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 -left-24 w-80 h-80 rounded-full blur-3xl opacity-40"
+        style={{ backgroundColor: 'var(--bg-lavender-soft)' }}
+      />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:px-8">
-        {/* Left Column */}
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center relative z-10">
+        {/* Left Editorial Copy */}
         <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
-          className="lg:col-span-7"
+          initial={{ opacity: 0, y: motionPreset.initialY }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: motionPreset.duration, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7 space-y-6"
         >
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0D1425]/90 px-3.5 py-1.5"
+          {/* Availability Pill */}
+          <div
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium tracking-wide"
+            style={{
+              backgroundColor: 'var(--bg-secondary)',
+              color: 'var(--text-secondary)',
+              border: '1px solid var(--border-subtle)',
+            }}
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#6366F1]" />
-            <span className="font-mono text-xs font-medium tracking-[0.16em] text-[#94A3B8]">
-              {profile.heroLabel}
-            </span>
-          </motion.div>
-
-          <div className="overflow-hidden">
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-5xl lg:text-[3.5rem] lg:leading-[1.1]"
-            >
-              {profile.heroHeading}
-            </motion.h1>
+            <Sparkles size={13} style={{ color: 'var(--accent-secondary)' }} />
+            <span>{personal.availabilityBadge}</span>
           </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16, ease: 'easeOut' }}
-            className="mt-5 max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg"
-          >
-            {profile.heroDescription}
-          </motion.p>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.22, ease: 'easeOut' }}
-            className="mt-3 text-sm font-medium tracking-wide text-[#6366F1]"
-          >
-            {profile.tagline}
-          </motion.p>
-
-          {/* Professional Labels */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.28, ease: 'easeOut' }}
-            className="mt-6 flex flex-wrap gap-2"
-            aria-label="Focus Areas"
-          >
-            {profile.heroTags.map((tag) => (
+          {/* Name & Editorial Display Headline */}
+          <div className="space-y-3">
+            <p
+              className="text-sm uppercase tracking-[0.22em] font-medium"
+              style={{ color: 'var(--accent-secondary)' }}
+            >
+              {personal.title}
+            </p>
+            <h1
+              className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-[4.1rem] font-medium tracking-tight leading-[1.06]"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              Hello, I&apos;m{' '}
               <span
-                key={tag}
-                className="rounded-lg border border-white/10 bg-[#0D1425]/80 px-3 py-1.5 text-xs font-medium text-[#F8FAFC]/90 transition-colors hover:border-[#6366F1]/40"
+                className="italic font-normal"
+                style={{ color: 'var(--accent-secondary)' }}
               >
-                {tag}
+                {personal.name}
               </span>
-            ))}
-          </motion.div>
+              .
+            </h1>
+          </div>
 
-          {/* CTA Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.34, ease: 'easeOut' }}
-            className="mt-8 flex flex-wrap items-center gap-4"
+          {/* Typing / Animated Role Line */}
+          <div
+            className="flex items-center gap-2 text-base sm:text-lg font-medium min-h-7"
+            style={{ color: 'var(--text-secondary)' }}
           >
-            <motion.button
-              type="button"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={handleExploreProjects}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#6366F1] px-6 py-3 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#5558E6]"
-            >
-              <span>Explore My Projects</span>
-              <ArrowDownRight className="h-4 w-4" />
-            </motion.button>
-
-            <motion.button
-              type="button"
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={handleResumeClick}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-white/15 bg-[#0D1425]/90 px-6 py-3 text-xs font-semibold tracking-wider text-[#F8FAFC] uppercase transition-colors hover:border-[#A855F7]/50 hover:bg-[#0D1425]"
-            >
-              <Download className="h-4 w-4 text-[#A855F7]" />
-              <span>Download Resume</span>
-            </motion.button>
-          </motion.div>
-
-          {/* Social Links */}
-          <div className="mt-8 flex items-center gap-3">
-            <span className="mr-1 text-xs font-medium tracking-wider text-[#94A3B8] uppercase">
-              Connect
+            <span className="font-display italic text-xl" style={{ color: 'var(--accent-secondary)' }}>
+              Currently crafting as
             </span>
+            <span
+              className="px-3 py-0.5 rounded-full text-sm"
+              style={{
+                backgroundColor: 'var(--bg-accent-soft)',
+                color: 'var(--text-primary)',
+              }}
+            >
+              {displayedText}
+              <span className="inline-block w-0.5 h-4 ml-1 align-middle animate-pulse bg-current" />
+            </span>
+          </div>
+
+          {/* Short Bio */}
+          <p
+            className="text-base sm:text-lg leading-relaxed max-w-xl"
+            style={{ color: 'var(--text-secondary)' }}
+          >
+            {personal.shortBio}
+          </p>
+
+          {/* Primary & Secondary CTAs */}
+          <div className="flex flex-wrap items-center gap-4 pt-2">
             <a
-              href={contact.githubUrl}
+              href="#projects"
+              className="inline-flex items-center gap-2.5 px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 hover:opacity-90 active:scale-[0.98]"
+              style={{
+                backgroundColor: 'var(--accent-strong)',
+                color: 'var(--bg-primary)',
+                borderRadius: 'var(--radius-button)',
+                boxShadow: 'var(--shadow-soft)',
+              }}
+            >
+              <span>Explore My Work</span>
+              <ArrowDownRight size={16} />
+            </a>
+
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 hover:opacity-85 active:scale-[0.98]"
+              style={{
+                backgroundColor: 'var(--bg-secondary)',
+                color: 'var(--text-primary)',
+                border: '1px solid var(--border-strong)',
+                borderRadius: 'var(--radius-button)',
+              }}
+            >
+              <span>Let&apos;s Connect</span>
+              <ArrowRight size={15} />
+            </a>
+          </div>
+
+          {/* Subtle Location & Quick Social Meta */}
+          <div
+            className="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs tracking-wide"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <span>{personal.location}</span>
+            <span>·</span>
+            <a
+              href={personal.socials.github}
               target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Varad Patil on GitHub"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#0D1425]/80 text-[#94A3B8] transition-colors hover:border-[#6366F1]/50 hover:text-[#F8FAFC]"
+              rel="noreferrer"
+              className="hover:underline"
             >
-              <GitHubIcon className="h-4 w-4" />
+              GitHub
             </a>
             <a
-              href={contact.linkedinUrl}
+              href={personal.socials.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Varad Patil on LinkedIn"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#0D1425]/80 text-[#94A3B8] transition-colors hover:border-[#6366F1]/50 hover:text-[#F8FAFC]"
+              rel="noreferrer"
+              className="hover:underline"
             >
-              <LinkedInIcon className="h-4 w-4" />
+              LinkedIn
             </a>
-            <a
-              href={`mailto:${contact.email}`}
-              aria-label="Email Varad Patil"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-[#0D1425]/80 text-[#94A3B8] transition-colors hover:border-[#A855F7]/50 hover:text-[#F8FAFC]"
-            >
-              <Mail className="h-4 w-4" />
-            </a>
+            {personal.socials.instagram && (
+              <a
+                href={personal.socials.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="hover:underline"
+              >
+                Instagram
+              </a>
+            )}
           </div>
         </motion.div>
 
-        {/* Right Column: Interactive Neural Sphere + Developer Terminal */}
+        {/* Right Editorial Portrait Arch Frame */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
-          className="lg:col-span-5"
+          transition={{ duration: motionPreset.duration + 0.15, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-5 flex justify-center lg:justify-end"
         >
-          <NeuralSphere />
-          <DeveloperTerminal />
-        </motion.div>
-      </div>
-
-      {/* Honest Resume Placeholder Notice Modal */}
-      <AnimatePresence>
-        {showResumeNotice && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="resume-notice-title"
-          >
+          <div className="relative w-full max-w-[360px] sm:max-w-[400px]">
+            {/* Floating Decorative Pill Top Left */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              className="w-full max-w-md rounded-2xl border border-white/15 bg-[#0D1425] p-6 shadow-2xl"
+              animate={
+                motionPreset.floatEnabled
+                  ? { y: [0, -8, 0] }
+                  : undefined
+              }
+              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+              className="hidden sm:flex absolute -top-4 -left-6 z-20 items-center gap-2 px-4 py-2 rounded-full text-xs font-medium shadow-sm"
+              style={{
+                backgroundColor: 'var(--bg-secondary)',
+                color: 'var(--text-primary)',
+                border: '1px solid var(--border-subtle)',
+                boxShadow: 'var(--shadow-card)',
+              }}
             >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="font-mono text-xs tracking-wider text-[#A855F7] uppercase">
-                    Resume Configuration
-                  </p>
-                  <h2 id="resume-notice-title" className="mt-1 text-lg font-semibold text-[#F8FAFC]">
-                    Resume File Pending Upload
-                  </h2>
+              <span
+                className="w-2 h-2 rounded-full"
+                style={{ backgroundColor: 'var(--accent-primary)' }}
+              />
+              <span className="font-display italic text-sm">Editorial &amp; Tech</span>
+            </motion.div>
+
+            {/* Arch Frame */}
+            <div
+              className="relative aspect-[4/5] w-full overflow-hidden p-3"
+              style={{
+                borderRadius: '180px 180px var(--radius-card) var(--radius-card)',
+                backgroundColor: 'var(--bg-secondary)',
+                border: '1px solid var(--border-strong)',
+                boxShadow: 'var(--shadow-soft)',
+              }}
+            >
+              {personal.profileImageUrl ? (
+                <img
+                  src={personal.profileImageUrl}
+                  alt={`${personal.name} portrait`}
+                  className="w-full h-full object-cover"
+                  style={{
+                    borderRadius: '168px 168px calc(var(--radius-card) - 6px) calc(var(--radius-card) - 6px)',
+                  }}
+                />
+              ) : (
+                /* Realistic Editorial Portrait Placeholder */
+                <div
+                  className="w-full h-full flex flex-col items-center justify-between p-8 text-center relative overflow-hidden"
+                  style={{
+                    borderRadius: '168px 168px calc(var(--radius-card) - 6px) calc(var(--radius-card) - 6px)',
+                    background:
+                      design.mode === 'dark'
+                        ? 'linear-gradient(160deg, rgba(244,199,213,0.14) 0%, rgba(232,223,245,0.12) 100%)'
+                        : 'linear-gradient(160deg, var(--bg-elevated) 0%, var(--bg-lavender-soft) 100%)',
+                  }}
+                >
+                  <span
+                    className="text-[11px] uppercase tracking-[0.25em] font-medium"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Portrait Placeholder
+                  </span>
+
+                  {/* Minimalist Editorial Silhouette / Monogram Emblem */}
+                  <div className="relative flex flex-col items-center justify-center my-auto">
+                    <div
+                      className="w-28 h-28 rounded-full flex items-center justify-center font-display italic text-4xl font-medium"
+                      style={{
+                        backgroundColor: 'var(--bg-secondary)',
+                        color: 'var(--text-primary)',
+                        border: '1px solid var(--border-subtle)',
+                        boxShadow: 'var(--shadow-card)',
+                      }}
+                    >
+                      {personal.monogram}
+                    </div>
+                    <p
+                      className="mt-5 font-display italic text-lg"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {personal.name}
+                    </p>
+                    <p
+                      className="mt-1 text-xs max-w-[210px] leading-relaxed"
+                      style={{ color: 'var(--text-secondary)' }}
+                    >
+                      Add your portrait URL in{' '}
+                      <code className="text-[11px]">portfolio.ts</code>
+                    </p>
+                  </div>
+
+                  <div
+                    className="w-12 h-px"
+                    style={{ backgroundColor: 'var(--accent-secondary)' }}
+                  />
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setShowResumeNotice(false)}
-                  aria-label="Close modal"
-                  className="rounded-lg border border-white/10 p-1.5 text-[#94A3B8] hover:text-[#F8FAFC]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-              <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">
-                The resume PDF has not been attached yet. To enable direct downloads before
-                deployment, add <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#F8FAFC]">public/resume.pdf</code> and
-                update <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#F8FAFC]">isResumePlaceholder: false</code> in{' '}
-                <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs text-[#F8FAFC]">src/config/portfolio.ts</code>.
+              )}
+            </div>
+
+            {/* Floating Aesthetic Card Bottom Right */}
+            <motion.div
+              animate={
+                motionPreset.floatEnabled
+                  ? { y: [0, 7, 0] }
+                  : undefined
+              }
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="hidden sm:block absolute -bottom-5 -right-5 z-20 px-4 py-3 rounded-2xl"
+              style={{
+                backgroundColor: 'var(--bg-secondary)',
+                border: '1px solid var(--border-subtle)',
+                boxShadow: 'var(--shadow-card)',
+              }}
+            >
+              <p
+                className="text-[10px] uppercase tracking-[0.2em]"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                Design Philosophy
               </p>
-              <div className="mt-5 flex justify-end gap-3">
-                <a
-                  href="#contact"
-                  onClick={() => setShowResumeNotice(false)}
-                  className="rounded-lg border border-white/15 px-4 py-2 text-xs font-medium text-[#F8FAFC] hover:bg-white/5"
-                >
-                  Contact Instead
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setShowResumeNotice(false)}
-                  className="rounded-lg bg-[#6366F1] px-4 py-2 text-xs font-medium text-white hover:bg-[#5558E6]"
-                >
-                  Got it
-                </button>
-              </div>
+              <p
+                className="font-display italic text-sm mt-0.5"
+                style={{ color: 'var(--text-primary)' }}
+              >
+                Soft · Intentional · Modern
+              </p>
             </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </motion.div>
+      </div>
     </section>
   );
 }

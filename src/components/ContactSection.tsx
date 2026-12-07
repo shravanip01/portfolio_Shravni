@@ -1,208 +1,386 @@
+import React, { useState } from 'react';
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Copy,
+  Download,
+  Mail,
+  Send,
+} from 'lucide-react';
+import { GithubIcon, InstagramIcon, LinkedinIcon } from './BrandIcons';
 import { motion } from 'framer-motion';
-import { Check, Copy, Mail, Send } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
-import { portfolioConfig } from '../config/portfolio';
-import { GitHubIcon, LinkedInIcon } from './SocialIcons';
+import { usePortfolio } from '../context/ThemeContext';
+import {
+  EditorialButton,
+  EditorialCard,
+  SectionHeader,
+  useMotionPreset,
+} from './EditorialUI';
 
 export function ContactSection() {
-  const { contact } = portfolioConfig;
-  const [copied, setCopied] = useState(false);
+  const { config, sections } = usePortfolio();
+  const meta = sections.find((s) => s.id === 'contact');
+  const motionPreset = useMotionPreset();
+  const { personal, contact } = config;
+
   const [name, setName] = useState('');
-  const [subject, setSubject] = useState('');
+  const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<{
+    type: 'idle' | 'error' | 'success';
+    text: string;
+  }>({ type: 'idle', text: '' });
 
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(contact.email);
+      await navigator.clipboard.writeText(personal.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setTimeout(() => setCopied(false), 2200);
     } catch {
-      // Fallback: open mailto if clipboard is unavailable
-      window.location.href = `mailto:${contact.email}`;
+      setStatus({
+        type: 'error',
+        text: `Could not copy automatically. You can reach me at ${personal.email}.`,
+      });
     }
   };
 
-  const handleComposeMailto = (e: FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const mailSubject = encodeURIComponent(
-      subject.trim() || `Portfolio Inquiry from ${name.trim() || 'Visitor'}`
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+
+    if (trimmedName.length < 2) {
+      setStatus({ type: 'error', text: 'Please enter your name (at least 2 characters).' });
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(trimmedEmail)) {
+      setStatus({ type: 'error', text: 'Please enter a valid email address.' });
+      return;
+    }
+
+    if (trimmedMessage.length < 10) {
+      setStatus({
+        type: 'error',
+        text: 'Please share a brief message (at least 10 characters).',
+      });
+      return;
+    }
+
+    // Honest email-client fallback (no fake backend submission)
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${trimmedName}`);
+    const body = encodeURIComponent(
+      `Hi ${personal.name},\n\n${trimmedMessage}\n\nBest,\n${trimmedName} (${trimmedEmail})`
     );
-    const mailBody = encodeURIComponent(
-      `${message.trim()}\n\n— ${name.trim() || 'Sent from varad-patil portfolio'}`
-    );
-    window.location.href = `mailto:${contact.email}?subject=${mailSubject}&body=${mailBody}`;
+    window.location.href = `mailto:${personal.email}?subject=${subject}&body=${body}`;
+
+    setStatus({
+      type: 'success',
+      text: `Your default email client has been opened with your message to ${personal.email}.`,
+    });
   };
 
   return (
-    <section
-      id="contact"
-      className="relative border-t border-white/5 bg-[#0D1425]/40 py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left Info */}
+    <section id="contact" className="py-20 md:py-28">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <SectionHeader
+          eyebrow={meta?.eyebrow ?? '07 · Say Hello'}
+          heading={meta?.heading ?? "Let's"}
+          accentWord={meta?.accentWord ?? 'Connect'}
+          description={meta?.description}
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Info & Socials */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: motionPreset.initialY }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-5"
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: motionPreset.duration }}
+            className="lg:col-span-5 space-y-6"
           >
-            <p className="font-mono text-xs font-medium tracking-[0.2em] text-[#6366F1] uppercase">
-              07 // Get In Touch
-            </p>
-            <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
-              {contact.heading}
-            </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#94A3B8]">{contact.description}</p>
-
-            <div className="mt-8 space-y-3">
-              <a
-                href={contact.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080D1B]/85 px-4 py-3.5 transition-colors hover:border-[#6366F1]/50"
+            <EditorialCard className="p-6 sm:p-7 space-y-5">
+              <p
+                className="text-sm leading-relaxed"
+                style={{ color: 'var(--text-secondary)' }}
               >
-                <span className="flex items-center gap-3 text-sm font-medium text-[#F8FAFC]">
-                  <GitHubIcon className="h-4 w-4 text-[#6366F1]" />
-                  GitHub — @V-dev0369
-                </span>
-                <span className="font-mono text-xs text-[#94A3B8]">Open Profile</span>
-              </a>
+                {contact.headingNote}
+              </p>
 
-              <a
-                href={contact.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-xl border border-white/10 bg-[#080D1B]/85 px-4 py-3.5 transition-colors hover:border-[#6366F1]/50"
+              {/* Email Block */}
+              <div
+                className="p-4 rounded-2xl flex items-center justify-between gap-3"
+                style={{
+                  backgroundColor: 'var(--bg-elevated)',
+                  border: '1px solid var(--border-subtle)',
+                }}
               >
-                <span className="flex items-center gap-3 text-sm font-medium text-[#F8FAFC]">
-                  <LinkedInIcon className="h-4 w-4 text-[#6366F1]" />
-                  LinkedIn — Varad Patil
-                </span>
-                <span className="font-mono text-xs text-[#94A3B8]">Connect</span>
-              </a>
-
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#080D1B]/85 px-4 py-3.5">
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="flex min-w-0 items-center gap-3 text-sm font-medium text-[#F8FAFC] hover:text-[#A5B4FC]"
-                >
-                  <Mail className="h-4 w-4 shrink-0 text-[#A855F7]" />
-                  <span className="truncate">{contact.email}</span>
-                </a>
+                <div className="min-w-0">
+                  <span
+                    className="text-[11px] uppercase tracking-[0.18em] block"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    Direct Email
+                  </span>
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="text-sm font-medium truncate block hover:underline"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {personal.email}
+                  </a>
+                </div>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label="Copy email address"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-[#0D1425] px-2.5 py-1.5 text-xs text-[#94A3B8] transition-colors hover:text-[#F8FAFC]"
+                  className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform hover:scale-105 cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--bg-secondary)',
+                    color: 'var(--text-primary)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
-                      <span>Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
                 </button>
               </div>
 
-              {contact.isEmailPlaceholder && (
-                <p className="font-mono text-[11px] text-amber-300/80">
-                  Note: Update placeholder email in{' '}
-                  <code className="rounded bg-white/10 px-1 py-0.5">src/config/portfolio.ts</code>{' '}
-                  before public deployment.
+              {/* Social Links */}
+              <div className="space-y-2.5">
+                <span
+                  className="text-[11px] uppercase tracking-[0.18em] block"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  Social Channels
+                </span>
+                <div className="flex flex-wrap gap-2.5">
+                  <a
+                    href={personal.socials.linkedin}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-opacity hover:opacity-80"
+                    style={{
+                      backgroundColor: 'var(--bg-secondary)',
+                      color: 'var(--text-primary)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    <LinkedinIcon size={14} />
+                    <span>LinkedIn</span>
+                  </a>
+                  <a
+                    href={personal.socials.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-opacity hover:opacity-80"
+                    style={{
+                      backgroundColor: 'var(--bg-secondary)',
+                      color: 'var(--text-primary)',
+                      border: '1px solid var(--border-subtle)',
+                    }}
+                  >
+                    <GithubIcon size={14} />
+                    <span>GitHub</span>
+                  </a>
+                  {personal.socials.instagram && (
+                    <a
+                      href={personal.socials.instagram}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-opacity hover:opacity-80"
+                      style={{
+                        backgroundColor: 'var(--bg-secondary)',
+                        color: 'var(--text-primary)',
+                        border: '1px solid var(--border-subtle)',
+                      }}
+                    >
+                      <InstagramIcon size={14} />
+                      <span>Instagram</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              {/* Resume Download */}
+              <div className="pt-2">
+                {personal.resumeUrl && !personal.isResumePlaceholder ? (
+                  <a
+                    href={personal.resumeUrl}
+                    download
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium transition-opacity hover:opacity-90"
+                    style={{
+                      backgroundColor: 'var(--bg-accent-soft)',
+                      color: 'var(--text-primary)',
+                      borderRadius: 'var(--radius-button)',
+                    }}
+                  >
+                    <Download size={16} />
+                    <span>Download Resume (PDF)</span>
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setStatus({
+                        type: 'error',
+                        text: 'Resume PDF is not uploaded yet. Add your file to public/resume.pdf and update resumeUrl in src/config/portfolio.ts.',
+                      })
+                    }
+                    className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-sm font-medium transition-opacity hover:opacity-85 cursor-pointer"
+                    style={{
+                      backgroundColor: 'var(--bg-accent-soft)',
+                      color: 'var(--text-primary)',
+                      borderRadius: 'var(--radius-button)',
+                    }}
+                  >
+                    <Download size={16} />
+                    <span>Download Resume</span>
+                  </button>
+                )}
+                <p
+                  className="mt-2 text-[11px] text-center"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  {contact.responseExpectation}
                 </p>
-              )}
-            </div>
+              </div>
+            </EditorialCard>
           </motion.div>
 
-          {/* Right: Honest Mailto Composer */}
+          {/* Right Contact Form */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: motionPreset.initialY }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: motionPreset.duration, delay: 0.08 }}
             className="lg:col-span-7"
           >
-            <form
-              onSubmit={handleComposeMailto}
-              className="rounded-2xl border border-white/10 bg-[#080D1B]/90 p-6 sm:p-8"
-            >
-              <h3 className="text-lg font-semibold text-[#F8FAFC]">Compose an Email</h3>
-              <p className="mt-1 text-xs text-[#94A3B8]">
-                Opens your default email client with a pre-filled message to{' '}
-                <span className="text-[#F8FAFC]">{contact.email}</span>.
-              </p>
+            <EditorialCard className="p-6 sm:p-8">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs uppercase tracking-[0.16em] font-medium mb-2"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Your Name
+                    </label>
+                    <input
+                      id="contact-name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Jane Doe"
+                      required
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-colors"
+                      style={{
+                        backgroundColor: 'var(--bg-primary)',
+                        color: 'var(--text-primary)',
+                        border: '1px solid var(--border-strong)',
+                      }}
+                    />
+                  </div>
 
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="contact-name" className="block text-xs font-medium text-[#94A3B8]">
-                    Your Name
-                  </label>
-                  <input
-                    id="contact-name"
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder="Alex Rivera"
-                    required
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0D1425] px-4 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/50 focus:border-[#6366F1] focus:outline-none"
-                  />
+                  <div>
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs uppercase tracking-[0.16em] font-medium mb-2"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      Email Address
+                    </label>
+                    <input
+                      id="contact-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="jane@example.com"
+                      required
+                      className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-colors"
+                      style={{
+                        backgroundColor: 'var(--bg-primary)',
+                        color: 'var(--text-primary)',
+                        border: '1px solid var(--border-strong)',
+                      }}
+                    />
+                  </div>
                 </div>
+
                 <div>
                   <label
-                    htmlFor="contact-subject"
-                    className="block text-xs font-medium text-[#94A3B8]"
+                    htmlFor="contact-message"
+                    className="block text-xs uppercase tracking-[0.16em] font-medium mb-2"
+                    style={{ color: 'var(--text-muted)' }}
                   >
-                    Subject
+                    Message
                   </label>
-                  <input
-                    id="contact-subject"
-                    type="text"
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    placeholder="Project collaboration"
+                  <textarea
+                    id="contact-message"
+                    rows={5}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Tell me about your project, idea, or opportunity..."
                     required
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0D1425] px-4 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/50 focus:border-[#6366F1] focus:outline-none"
+                    className="w-full px-4 py-3 rounded-xl text-sm outline-none transition-colors resize-y"
+                    style={{
+                      backgroundColor: 'var(--bg-primary)',
+                      color: 'var(--text-primary)',
+                      border: '1px solid var(--border-strong)',
+                    }}
                   />
                 </div>
-              </div>
 
-              <div className="mt-4">
-                <label
-                  htmlFor="contact-message"
-                  className="block text-xs font-medium text-[#94A3B8]"
-                >
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Tell me about your idea, project, or question..."
-                  required
-                  className="mt-1.5 w-full resize-none rounded-xl border border-white/10 bg-[#0D1425] px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/50 focus:border-[#6366F1] focus:outline-none"
-                />
-              </div>
+                {/* Validation / Feedback Banner */}
+                {status.type !== 'idle' && (
+                  <div
+                    role="status"
+                    className="p-3.5 rounded-xl flex items-start gap-2.5 text-xs leading-relaxed"
+                    style={{
+                      backgroundColor:
+                        status.type === 'success'
+                          ? 'var(--bg-lavender-soft)'
+                          : 'var(--bg-accent-soft)',
+                      color: 'var(--text-primary)',
+                    }}
+                  >
+                    {status.type === 'success' ? (
+                      <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
+                    ) : (
+                      <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                    )}
+                    <span>{status.text}</span>
+                  </div>
+                )}
 
-              <div className="mt-5 flex items-center justify-end">
-                <motion.button
-                  type="submit"
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#6366F1] px-6 py-2.5 text-xs font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#5558E6]"
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                  <EditorialButton type="submit" variant="primary">
+                    <Send size={15} />
+                    <span>Compose Email</span>
+                  </EditorialButton>
+
+                  <a
+                    href={`mailto:${personal.email}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium hover:underline"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    <Mail size={14} />
+                    <span>Or open mail app directly</span>
+                  </a>
+                </div>
+
+                <p
+                  className="text-[11px] leading-relaxed pt-2"
+                  style={{ color: 'var(--text-muted)' }}
                 >
-                  <Send className="h-3.5 w-3.5" />
-                  <span>Open in Email App</span>
-                </motion.button>
-              </div>
-            </form>
+                  {contact.formNote}
+                </p>
+              </form>
+            </EditorialCard>
           </motion.div>
         </div>
       </div>

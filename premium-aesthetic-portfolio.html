@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff9f5" />
+  <meta name="description" content="A thoughtful, creative personal portfolio. Explore selected work, skills, education and ways to connect." />
+  <title>Your Name — Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff9f5;
+      --surface: #ffffff;
+      --surface-2: #f8eee9;
+      --text: #493642;
+      --muted: #816c77;
+      --primary: #e8a9bd;
+      --primary-strong: #c97998;
+      --accent: #f4c7d5;
+      --line: rgba(73,54,66,.13);
+      --shadow: 0 18px 55px rgba(78,49,64,.09);
+      --shadow-soft: 0 8px 28px rgba(78,49,64,.07);
+      --radius: 24px;
+      --radius-sm: 15px;
+      --font-scale: 1;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', Arial, sans-serif;
+      --max: 1160px;
+      color-scheme: light;
+    }
+    [data-theme="lavender"] {
+      --bg: #fbf9ff; --surface: #fff; --surface-2: #f0eafa; --text: #41364f;
+      --muted: #766b86; --primary: #bca9df; --primary-strong: #8870b7; --accent: #e8dff5;
+      --line: rgba(65,54,79,.14); --shadow: 0 18px 55px rgba(59,45,83,.09); --shadow-soft: 0 8px 28px rgba(59,45,83,.07);
+    }
+    [data-theme="luxe"] {
+      --bg: #faf7f1; --surface: #fffefa; --surface-2: #efe9dd; --text: #403b34;
+      --muted: #797064; --primary: #c9b99e; --primary-strong: #8c7659; --accent: #e8decd;
+      --line: rgba(64,59,52,.15); --shadow: 0 18px 55px rgba(65,56,43,.08); --shadow-soft: 0 8px 28px rgba(65,56,43,.06);
+    }
+    [data-mode="dark"] {
+      --bg: #201b22; --surface: #2b2430; --surface-2: #352b38; --text: #f6edf1;
+      --muted: #c2aeb9; --primary: #d49bb2; --primary-strong: #edb9cd; --accent: #61475b;
+      --line: rgba(255,242,248,.14); --shadow: 0 18px 55px rgba(0,0,0,.25); --shadow-soft: 0 8px 28px rgba(0,0,0,.18);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: calc(15px * var(--font-scale)); line-height: 1.7; transition: background .35s ease, color .35s ease; }
+    body.no-scroll { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--primary-strong); font-size: 11px; letter-spacing: .19em; text-transform: uppercase; font-weight: 700; }
+    .eyebrow::before { content: ''; width: 24px; height: 1px; background: currentColor; }
+    .serif { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
+    .italic { font-style: italic; color: var(--primary-strong); }
+    .section { padding: 112px 0; position: relative; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 42px; }
+    .section-head h2 { font-size: clamp(36px, 5vw, 55px); line-height: 1.08; margin: 12px 0 0; }
+    .section-head p { max-width: 390px; color: var(--muted); margin: 0 0 4px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; min-height: 48px; padding: 0 21px; border: 1px solid transparent; border-radius: 999px; background: var(--text); color: var(--bg); font-size: 13px; font-weight: 700; cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease; }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+    .btn-primary { background: var(--primary); color: #392b35; }
+    .btn-primary:hover { background: var(--primary-strong); color: white; }
+    .btn-outline { border-color: var(--line); background: transparent; color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); background: var(--surface); }
+    .text-link { color: var(--primary-strong); font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+    .text-link span { transition: transform .2s ease; }
+    .text-link:hover span { transform: translateX(4px); }
+    .icon { width: 17px; height: 17px; display: inline-block; flex: 0 0 auto; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(18px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
+    .site-header.scrolled { border-color: var(--line); }
+    .nav-wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 190px; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--primary); color: #45313d; font-family: var(--serif); font-size: 18px; font-style: italic; }
+    .brand-copy { display: grid; line-height: 1.2; }
+    .brand-copy strong { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+    .brand-copy small { color: var(--muted); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; margin-top: 4px; }
+    .main-nav { display: flex; align-items: center; gap: clamp(15px, 2.3vw, 29px); }
+    .main-nav a { color: var(--muted); font-size: 12px; font-weight: 600; transition: color .2s ease; }
+    .main-nav a:hover, .main-nav a.active { color: var(--primary-strong); }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
+    .icon-button { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); cursor: pointer; transition: transform .2s ease, border-color .2s ease; }
+    .icon-button:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .customize-btn { min-height: 40px; padding: 0 16px; font-size: 11px; }
+    .mobile-toggle { display: none; }
+
+    /* Hero */
+    .hero { min-height: min(780px, calc(100vh - 78px)); display: grid; align-items: center; padding: 78px 0 88px; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; width: 470px; height: 470px; border-radius: 50%; background: var(--accent); opacity: .28; filter: blur(2px); top: -180px; right: -170px; pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 65px; align-items: center; position: relative; }
+    .hero-copy { padding: 18px 0; }
+    .hero-kicker { display: inline-flex; align-items: center; gap: 9px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px 7px 8px; color: var(--muted); font-size: 11px; margin-bottom: 27px; box-shadow: var(--shadow-soft); }
+    .spark { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); color: var(--primary-strong); }
+    .hero h1 { max-width: 680px; margin: 0; font-size: clamp(48px, 6.6vw, 82px); line-height: .99; font-weight: 500; }
+    .hero h1 .line { display: block; }
+    .hero-subtitle { margin: 25px 0 11px; color: var(--primary-strong); font-size: 14px; font-weight: 700; letter-spacing: .03em; }
+    .hero-description { max-width: 470px; margin: 0; color: var(--muted); font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 31px; }
+    .hero-meta { display: flex; align-items: center; gap: 17px; margin-top: 42px; color: var(--muted); font-size: 11px; }
+    .meta-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+    .hero-art { min-height: 510px; position: relative; display: grid; place-items: center; }
+    .portrait-shell { position: relative; width: min(100%, 405px); aspect-ratio: .81; padding: 15px; background: var(--surface); border: 1px solid var(--line); border-radius: 210px 210px 35px 35px; transform: rotate(2.5deg); box-shadow: var(--shadow); }
+    .portrait-inner { position: relative; height: 100%; overflow: hidden; border-radius: 195px 195px 25px 25px; background: linear-gradient(145deg, var(--surface-2), var(--accent)); display: grid; place-items: center; }
+    .portrait-inner::before, .portrait-inner::after { content: ''; position: absolute; border: 1px solid color-mix(in srgb, var(--primary-strong) 40%, transparent); border-radius: 50%; width: 270px; height: 270px; }
+    .portrait-inner::after { width: 350px; height: 350px; }
+    .portrait-placeholder { position: relative; z-index: 1; width: 76%; height: 76%; display: grid; place-items: center; text-align: center; color: var(--text); }
+    .portrait-placeholder .monogram { font-family: var(--serif); font-size: clamp(90px, 14vw, 150px); line-height: .9; font-style: italic; color: var(--primary-strong); opacity: .8; }
+    .portrait-placeholder small { display: block; margin-top: 12px; color: var(--muted); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; }
+    .portrait-inner img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
+    .floating-note { position: absolute; z-index: 3; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 16px; box-shadow: var(--shadow-soft); transform: rotate(-5deg); }
+    .floating-note.note-one { left: -29px; top: 95px; }
+    .floating-note.note-two { right: -26px; bottom: 76px; transform: rotate(5deg); }
+    .floating-note small { display: block; color: var(--muted); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
+    .floating-note strong { display: block; margin-top: 3px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .art-sticker { position: absolute; top: 24px; right: 22px; color: var(--primary-strong); font-size: 35px; transform: rotate(17deg); }
+    .hero-scroll { position: absolute; left: 50%; bottom: 25px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .hero-scroll i { width: 36px; height: 1px; background: var(--primary); }
+
+    /* About */
+    .about-section { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 95px; align-items: start; }
+    .about-side { position: sticky; top: 120px; }
+    .about-side h2 { margin: 15px 0 0; font-size: clamp(39px, 5vw, 58px); line-height: 1.04; }
+    .about-note { margin-top: 34px; padding: 22px; background: var(--bg); border-radius: var(--radius-sm); border: 1px solid var(--line); }
+    .about-note .quote-mark { color: var(--primary-strong); font-family: var(--serif); font-size: 45px; line-height: .7; }
+    .about-note p { margin: 8px 0 0; color: var(--muted); font-family: var(--serif); font-size: 19px; font-style: italic; line-height: 1.45; }
+    .about-main > p { margin: 0 0 20px; color: var(--muted); font-size: 16px; line-height: 1.9; }
+    .about-main > p:first-child { color: var(--text); font-size: 20px; line-height: 1.65; }
+    .about-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 35px; }
+    .fact-card { min-height: 115px; padding: 20px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .fact-card span { color: var(--primary-strong); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+    .fact-card strong { display: block; margin-top: 9px; font-family: var(--serif); font-size: 20px; font-weight: 500; }
+
+    /* Skills */
+    .skills-layout { display: grid; grid-template-columns: .65fr 1.35fr; gap: 70px; align-items: start; }
+    .skills-intro h2 { margin: 13px 0 18px; font-size: clamp(38px, 5vw, 56px); line-height: 1.04; }
+    .skills-intro p { max-width: 330px; color: var(--muted); }
+    .skills-ornament { margin-top: 45px; width: 100px; height: 100px; border-radius: 50%; border: 1px solid var(--primary); display: grid; place-items: center; color: var(--primary-strong); font-family: var(--serif); font-size: 37px; font-style: italic; position: relative; }
+    .skills-ornament::after { content: ''; position: absolute; inset: 9px; border: 1px dashed var(--primary); border-radius: 50%; }
+    .skill-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .skill-card { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); transition: transform .25s ease, box-shadow .25s ease; }
+    .skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .skill-card-top { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 17px; }
+    .skill-icon { width: 38px; height: 38px; border-radius: 12px; background: var(--surface-2); color: var(--primary-strong); display: grid; place-items: center; }
+    .skill-card h3 { margin: 0; font-family: var(--serif); font-size: 21px; font-weight: 500; }
+    .skill-index { color: var(--muted); font-size: 10px; letter-spacing: .1em; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-tag { display: inline-flex; padding: 7px 11px; background: var(--bg); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; font-size: 11px; }
+
+    /* Projects */
+    .projects-section { background: var(--surface); }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .filter-btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; font-size: 11px; font-weight: 600; transition: all .2s ease; }
+    .filter-btn:hover, .filter-btn.active { background: var(--text); border-color: var(--text); color: var(--bg); }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .project-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); transition: transform .3s ease, box-shadow .3s ease; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .project-cover { min-height: 260px; position: relative; padding: 25px; overflow: hidden; background: var(--surface-2); display: flex; align-items: center; justify-content: center; }
+    .project-cover::before { content: ''; position: absolute; width: 260px; height: 260px; border: 1px solid color-mix(in srgb, var(--primary-strong) 40%, transparent); border-radius: 50%; top: -130px; right: -70px; }
+    .project-cover::after { content: ''; position: absolute; width: 180px; height: 180px; border: 1px solid color-mix(in srgb, var(--primary-strong) 40%, transparent); border-radius: 50%; bottom: -100px; left: -40px; }
+    .cover-art { position: relative; z-index: 1; width: 82%; max-width: 390px; height: 188px; border: 1px solid var(--line); border-radius: 17px; background: color-mix(in srgb, var(--surface) 90%, transparent); box-shadow: 0 15px 35px rgba(59,39,54,.1); padding: 17px; transform: rotate(-2deg); }
+    .cover-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+    .cover-dots { display: flex; gap: 4px; }
+    .cover-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+    .cover-label { font-size: 8px; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+    .cover-line { height: 7px; border-radius: 99px; background: var(--surface-2); margin: 9px 0; }
+    .cover-line.wide { width: 78%; height: 12px; background: var(--primary); opacity: .65; }
+    .cover-line.mid { width: 56%; }
+    .cover-metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-top: 15px; }
+    .cover-metrics span { height: 36px; border-radius: 7px; background: var(--surface-2); }
+    .cover-orbit { position: absolute; z-index: 2; right: 13%; bottom: 22px; width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--primary-strong); background: var(--surface); display: grid; place-items: center; color: var(--primary-strong); font-family: var(--serif); font-style: italic; font-size: 23px; }
+    .project-image { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
+    .project-content { padding: 24px 25px 25px; }
+    .project-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+    .project-content h3 { margin: 11px 0 8px; font-family: var(--serif); font-weight: 500; font-size: 27px; line-height: 1.15; }
+    .project-content p { color: var(--muted); font-size: 13px; margin: 0; min-height: 44px; }
+    .project-bottom { display: flex; justify-content: space-between; align-items: center; gap: 15px; margin-top: 21px; }
+    .tech-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tech-list span { padding: 5px 8px; border-radius: 6px; background: var(--surface); color: var(--muted); font-size: 9px; }
+    .project-open { width: 37px; height: 37px; flex: 0 0 auto; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); cursor: pointer; transition: all .2s ease; }
+    .project-open:hover { background: var(--primary); border-color: var(--primary); transform: rotate(45deg); }
+    .empty-state { grid-column: 1 / -1; padding: 45px 25px; border: 1px dashed var(--line); border-radius: var(--radius); text-align: center; color: var(--muted); }
+    .empty-state strong { display: block; font-family: var(--serif); font-size: 24px; color: var(--text); font-weight: 500; margin-bottom: 6px; }
+
+    /* Education / experience */
+    .education-grid { display: grid; grid-template-columns: .55fr 1.45fr; gap: 75px; }
+    .education-intro h2 { font-size: clamp(38px, 5vw, 54px); line-height: 1.04; margin: 13px 0 18px; }
+    .education-intro p { color: var(--muted); max-width: 310px; }
+    .timeline { border-left: 1px solid var(--line); margin-left: 10px; padding-left: 34px; display: grid; gap: 24px; }
+    .timeline-item { position: relative; padding: 2px 0 8px; }
+    .timeline-item::before { content: ''; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--primary); border: 4px solid var(--bg); left: -41px; top: 7px; box-shadow: 0 0 0 1px var(--primary); }
+    .timeline-date { color: var(--primary-strong); font-size: 10px; text-transform: uppercase; letter-spacing: .15em; font-weight: 700; }
+    .timeline-item h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; margin: 5px 0 2px; }
+    .timeline-item .institution { color: var(--muted); font-size: 13px; }
+    .timeline-item p { color: var(--muted); font-size: 13px; margin: 10px 0 0; max-width: 620px; }
+    .experience-section { padding-top: 0; }
+    .experience-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+    .experience-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .experience-card span { color: var(--primary-strong); font-size: 10px; text-transform: uppercase; letter-spacing: .13em; }
+    .experience-card h3 { font-family: var(--serif); font-weight: 500; font-size: 22px; margin: 8px 0 2px; }
+    .experience-card p { color: var(--muted); font-size: 13px; margin: 8px 0 0; }
+
+    /* Personal */
+    .personal-section { background: var(--surface); overflow: hidden; }
+    .personal-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .personal-copy h2 { margin: 13px 0 20px; font-size: clamp(38px, 5vw, 56px); line-height: 1.05; }
+    .personal-copy p { color: var(--muted); max-width: 470px; }
+    .interest-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
+    .interest-list span { border: 1px solid var(--line); background: var(--bg); color: var(--muted); border-radius: 999px; padding: 9px 14px; font-size: 11px; }
+    .personal-board { min-height: 330px; position: relative; padding: 30px; background: var(--surface-2); border-radius: 48% 48% 25px 25px; display: grid; place-items: center; }
+    .board-card { width: 78%; padding: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); transform: rotate(-5deg); }
+    .board-card small { color: var(--primary-strong); text-transform: uppercase; letter-spacing: .16em; font-size: 9px; }
+    .board-card p { margin: 11px 0 0; font-family: var(--serif); font-size: clamp(22px, 3vw, 31px); line-height: 1.25; }
+    .board-flower { position: absolute; font-size: 48px; color: var(--primary-strong); right: 12%; top: 12%; transform: rotate(17deg); }
+
+    /* Contact */
+    .contact-section { padding-bottom: 95px; }
+    .contact-box { padding: clamp(28px, 6vw, 65px); background: var(--surface); border: 1px solid var(--line); border-radius: 30px; box-shadow: var(--shadow-soft); display: grid; grid-template-columns: .95fr 1.05fr; gap: 70px; }
+    .contact-copy h2 { margin: 14px 0 18px; font-size: clamp(38px, 5vw, 57px); line-height: 1.03; }
+    .contact-copy > p { color: var(--muted); max-width: 360px; }
+    .contact-email { display: inline-flex; align-items: center; gap: 9px; color: var(--primary-strong); font-weight: 700; margin-top: 20px; font-size: 14px; overflow-wrap: anywhere; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .social-row a { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); transition: all .2s ease; }
+    .social-row a:hover { background: var(--primary); color: #392b35; border-color: var(--primary); transform: translateY(-3px); }
+    .contact-form { display: grid; gap: 13px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: grid; gap: 6px; }
+    .field label { color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+    .field input, .field textarea, .field select { width: 100%; border: 1px solid var(--line); border-radius: 11px; background: var(--bg); color: var(--text); padding: 12px 13px; outline: none; transition: border .2s ease, box-shadow .2s ease; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 19%, transparent); }
+    .field textarea { min-height: 115px; resize: vertical; }
+    .form-status { min-height: 20px; color: var(--muted); font-size: 11px; }
+    .form-status.error { color: #c65d70; }
+    .form-status.success { color: #4b9270; }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--line); padding: 27px 0; }
+    .footer-wrap { display: flex; justify-content: space-between; align-items: center; gap: 18px; color: var(--muted); font-size: 11px; }
+    .footer-signoff { color: var(--text); font-family: var(--serif); font-style: italic; font-size: 16px; }
+    .back-top { display: inline-flex; align-items: center; gap: 8px; color: var(--primary-strong); font-weight: 700; }
+
+    /* Customizer */
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(31,22,31,.42); opacity: 0; visibility: hidden; transition: .25s ease; }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+    .customizer { position: fixed; z-index: 100; top: 0; right: 0; width: min(490px, 100%); height: 100dvh; background: var(--bg); border-left: 1px solid var(--line); box-shadow: -20px 0 60px rgba(25,16,25,.18); transform: translateX(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; }
+    .customizer.open { transform: translateX(0); }
+    .customizer-head { padding: 22px 24px 17px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+    .customizer-head small { display: block; color: var(--primary-strong); text-transform: uppercase; font-size: 9px; letter-spacing: .17em; font-weight: 700; }
+    .customizer-head h2 { margin: 3px 0 0; font-family: var(--serif); font-size: 26px; font-weight: 500; }
+    .drawer-close { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); cursor: pointer; font-size: 20px; }
+    .customizer-tabs { display: flex; gap: 5px; padding: 12px 18px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+    .customizer-tab { border: 0; background: transparent; color: var(--muted); border-radius: 999px; padding: 8px 12px; font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .customizer-tab.active { color: var(--text); background: var(--surface-2); }
+    .customizer-body { flex: 1; overflow-y: auto; padding: 22px 24px 30px; }
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
+    .panel-intro { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+    .panel-title { margin: 22px 0 11px; font-family: var(--serif); font-weight: 500; font-size: 20px; }
+    .custom-field { display: grid; gap: 6px; margin-bottom: 13px; }
+    .custom-field label { color: var(--muted); font-size: 9px; letter-spacing: .13em; font-weight: 700; text-transform: uppercase; }
+    .custom-field input, .custom-field textarea, .custom-field select { width: 100%; padding: 10px 11px; background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 9px; outline: none; font-size: 12px; }
+    .custom-field textarea { min-height: 78px; resize: vertical; }
+    .custom-field input:focus, .custom-field textarea:focus, .custom-field select:focus { border-color: var(--primary); }
+    .theme-options { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; }
+    .theme-choice { padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; text-align: left; }
+    .theme-choice.active { border-color: var(--primary-strong); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent); }
+    .swatches { display: flex; gap: 4px; margin-bottom: 8px; }
+    .swatches i { height: 23px; flex: 1; border-radius: 5px; }
+    .theme-choice strong { display: block; font-size: 10px; }
+    .theme-choice small { display: block; color: var(--muted); font-size: 9px; margin-top: 2px; }
+    .mode-row { display: flex; justify-content: space-between; align-items: center; gap: 15px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 12px 13px; margin-top: 13px; }
+    .mode-row strong { display: block; font-size: 12px; }
+    .mode-row small { color: var(--muted); font-size: 10px; }
+    .switch { position: relative; width: 42px; height: 24px; flex: 0 0 auto; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch span { position: absolute; cursor: pointer; inset: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; transition: .2s; }
+    .switch span::before { content: ''; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: var(--muted); border-radius: 50%; transition: .2s; }
+    .switch input:checked + span { background: var(--primary); }
+    .switch input:checked + span::before { transform: translateX(18px); background: #fff; }
+    .custom-list { display: grid; gap: 8px; }
+    .custom-list-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .custom-list-item strong { display: block; font-size: 11px; }
+    .custom-list-item small { display: block; color: var(--muted); font-size: 9px; margin-top: 2px; }
+    .mini-actions { display: flex; gap: 5px; flex: 0 0 auto; }
+    .mini-btn { width: 27px; height: 27px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); color: var(--muted); cursor: pointer; font-size: 12px; }
+    .mini-btn:hover { border-color: var(--primary); color: var(--primary-strong); }
+    .danger:hover { color: #c65d70; border-color: #c65d70; }
+    .add-form { margin-top: 14px; padding: 14px; background: var(--surface); border: 1px dashed var(--line); border-radius: 12px; }
+    .add-form h4 { margin: 0 0 10px; font-family: var(--serif); font-size: 17px; font-weight: 500; }
+    .add-form .btn { width: 100%; min-height: 39px; font-size: 11px; margin-top: 5px; }
+    .section-control { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 11px; margin-bottom: 7px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+    .section-control strong { font-size: 11px; }
+    .section-control small { color: var(--muted); display: block; font-size: 9px; }
+    .order-buttons { display: flex; gap: 4px; }
+    .panel-footer { border-top: 1px solid var(--line); padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); }
+    .panel-footer small { color: var(--muted); font-size: 9px; }
+    .panel-footer .btn { min-height: 37px; font-size: 10px; padding: 0 14px; }
+    .file-note { color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .reset-btn { border: 0; background: transparent; color: #c65d70; font-size: 10px; cursor: pointer; text-decoration: underline; }
+
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(31,22,31,.58); display: grid; place-items: center; padding: 22px; opacity: 0; visibility: hidden; transition: .2s ease; }
+    .modal-backdrop.open { opacity: 1; visibility: visible; }
+    .project-modal { width: min(760px, 100%); max-height: 88dvh; overflow: auto; border-radius: 24px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 30px 90px rgba(0,0,0,.2); transform: translateY(16px); transition: transform .25s ease; }
+    .modal-backdrop.open .project-modal { transform: translateY(0); }
+    .modal-top { min-height: 220px; position: relative; display: grid; place-items: center; background: var(--surface-2); padding: 35px; }
+    .modal-close { position: absolute; top: 15px; right: 15px; width: 37px; height: 37px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); cursor: pointer; font-size: 19px; }
+    .modal-cover-title { font-family: var(--serif); font-size: clamp(32px, 6vw, 54px); text-align: center; max-width: 80%; line-height: 1.05; }
+    .modal-content { padding: 30px clamp(23px, 5vw, 45px) 40px; }
+    .modal-content h2 { margin: 4px 0 12px; font-family: var(--serif); font-size: 35px; font-weight: 500; }
+    .modal-content > p { color: var(--muted); }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 25px 0; }
+    .detail-block { padding: 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; }
+    .detail-block h4 { margin: 0 0 7px; color: var(--primary-strong); font-size: 9px; letter-spacing: .15em; text-transform: uppercase; }
+    .detail-block p { margin: 0; color: var(--muted); font-size: 12px; }
+    .modal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+
+    /* Reveal / utility */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .hidden-section { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .toast { position: fixed; z-index: 150; left: 50%; bottom: 25px; transform: translate(-50%, 18px); opacity: 0; pointer-events: none; background: var(--text); color: var(--bg); padding: 11px 17px; border-radius: 999px; box-shadow: var(--shadow); font-size: 11px; transition: .25s ease; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+
+    @media (max-width: 980px) {
+      .main-nav { gap: 13px; }
+      .main-nav a { font-size: 11px; }
+      .brand { min-width: auto; }
+      .hero-grid { gap: 38px; }
+      .hero-art { min-height: 430px; }
+      .about-grid { gap: 55px; }
+      .skills-layout { gap: 40px; }
+      .contact-box { gap: 40px; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(100% - 36px, var(--max)); }
+      .nav-wrap { min-height: 68px; }
+      .mobile-toggle { display: grid; }
+      .main-nav { position: absolute; top: 67px; left: 0; right: 0; display: none; padding: 16px 22px 20px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow-soft); flex-direction: column; align-items: stretch; gap: 0; }
+      .main-nav.open { display: flex; }
+      .main-nav a { padding: 11px 3px; font-size: 13px; border-bottom: 1px solid var(--line); }
+      .nav-actions { margin-left: auto; }
+      .customize-btn { padding: 0 12px; }
+      .hero { min-height: auto; padding: 65px 0 85px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-copy { text-align: center; padding: 0; }
+      .hero-kicker { margin-bottom: 22px; }
+      .hero h1 { margin: 0 auto; font-size: clamp(48px, 12vw, 72px); }
+      .hero-description { margin: 0 auto; }
+      .hero-actions, .hero-meta { justify-content: center; }
+      .hero-art { width: min(100%, 420px); min-height: 440px; margin: 0 auto; }
+      .portrait-shell { width: min(82%, 330px); }
+      .floating-note.note-one { left: 0; }
+      .floating-note.note-two { right: 0; }
+      .hero-scroll { display: none; }
+      .section { padding: 78px 0; }
+      .section-head { display: block; margin-bottom: 30px; }
+      .section-head p { margin-top: 15px; }
+      .about-grid, .skills-layout, .education-grid, .personal-wrap, .contact-box { grid-template-columns: 1fr; gap: 35px; }
+      .about-side { position: static; }
+      .about-note { max-width: 380px; margin-top: 22px; }
+      .skills-ornament { display: none; }
+      .skill-groups { gap: 11px; }
+      .skill-card { padding: 18px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-cover { min-height: 240px; }
+      .experience-grid { grid-template-columns: 1fr; }
+      .personal-board { min-height: 290px; max-width: 520px; margin: 0 auto; width: 100%; }
+      .contact-box { padding: 28px 22px; }
+      .footer-wrap { flex-wrap: wrap; }
+    }
+    @media (max-width: 460px) {
+      .container { width: calc(100% - 30px); }
+      .brand-copy strong { font-size: 14px; }
+      .brand-copy small { font-size: 8px; }
+      .brand-mark { width: 33px; height: 33px; }
+      .customize-btn { min-height: 37px; font-size: 10px; }
+      .nav-actions { gap: 6px; }
+      .icon-button { width: 36px; height: 36px; }
+      .hero h1 { font-size: 47px; }
+      .hero-art { min-height: 380px; }
+      .floating-note { padding: 10px 12px; }
+      .floating-note.note-one { left: -1px; top: 60px; }
+      .floating-note.note-two { right: -1px; bottom: 45px; }
+      .about-facts, .skill-groups, .form-row, .detail-grid { grid-template-columns: 1fr; }
+      .project-content { padding: 20px; }
+      .project-content h3 { font-size: 24px; }
+      .timeline { padding-left: 25px; }
+      .timeline-item::before { left: -32px; }
+      .board-card { width: 88%; padding: 23px; }
+      .customizer-head { padding: 17px 18px 14px; }
+      .customizer-body { padding: 18px; }
+      .customizer-tabs { padding: 10px 13px; }
+      .theme-options { gap: 6px; }
+      .theme-choice { padding: 8px; }
+      .swatches i { height: 18px; }
+      .panel-footer { padding: 11px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body data-theme="blush" data-mode="light">
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Go to homepage">
+        <span class="brand-mark" id="brandMark">Y.</span>
+        <span class="brand-copy"><strong id="brandName">Your Name</strong><small>personal portfolio</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Work</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="modeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z"/></svg></button>
+        <button class="btn btn-primary customize-btn" id="openCustomizer">Customize <span aria-hidden="true">✳</span></button>
+        <button class="icon-button mobile-toggle" id="mobileToggle" aria-label="Open navigation" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="hero" id="home" data-section="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-kicker"><span class="spark">✳</span><span id="heroKicker">A little creative, a little curious</span></div>
+          <h1 class="serif"><span class="line" id="heroLineOne">Hello, I'm</span><span class="line italic" id="heroName">Your Name.</span></h1>
+          <p class="hero-subtitle" id="heroTitle">Creative Developer & Curious Mind</p>
+          <p class="hero-description" id="heroIntro">I enjoy turning thoughtful ideas into meaningful digital experiences, with a balance of creativity, clarity and a little bit of curiosity.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#contact">Let's connect <span aria-hidden="true">♡</span></a></div>
+          <div class="hero-meta"><span>Open to new ideas</span><i class="meta-dot"></i><span id="heroLocation">Based wherever creativity takes me</span></div>
+        </div>
+        <div class="hero-art reveal" aria-label="Profile image area">
+          <div class="art-sticker" aria-hidden="true">✳</div>
+          <div class="floating-note note-one"><small>Currently</small><strong id="floatingNow">Creating & learning</strong></div>
+          <div class="portrait-shell"><div class="portrait-inner" id="portraitInner"><div class="portrait-placeholder"><span class="monogram" id="portraitMonogram">Y.</span><small>Add your portrait in Customize</small></div></div></div>
+          <div class="floating-note note-two"><small>My approach</small><strong>Curious by nature ♡</strong></div>
+        </div>
+      </div>
+      <div class="hero-scroll"><i></i> scroll to explore <i></i></div>
+    </section>
+
+    <section class="section about-section" id="about" data-section="about">
+      <div class="container about-grid">
+        <div class="about-side reveal"><span class="eyebrow">A little about me</span><h2 class="serif">More than a <span class="italic">headline.</span></h2><div class="about-note"><span class="quote-mark">“</span><p id="aboutQuote">Good work comes from curiosity, intention and the courage to keep exploring.</p></div></div>
+        <div class="about-main reveal"><p id="aboutLead">I'm a creative thinker who loves learning, building and finding thoughtful ways to solve everyday problems.</p><p id="aboutBody">This space is where I bring together the things I care about: ideas worth exploring, details worth refining and experiences that make technology feel a little more human. I'm always learning, experimenting and looking for the next interesting challenge.</p><div class="about-facts" id="aboutFacts"><div class="fact-card"><span>What I value</span><strong>Curiosity & craft</strong></div><div class="fact-card"><span>What I enjoy</span><strong>Ideas into reality</strong></div><div class="fact-card"><span>My mindset</span><strong>Always learning</strong></div><div class="fact-card"><span>My north star</span><strong>Meaningful work</strong></div></div></div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="skills" data-section="skills">
+      <div class="container skills-layout">
+        <div class="skills-intro reveal"><span class="eyebrow">Things I work with</span><h2 class="serif">My little <span class="italic">toolkit.</span></h2><p>A growing collection of skills, tools and ways of thinking. Edit these to reflect what you genuinely know and enjoy.</p><div class="skills-ornament" aria-hidden="true">&</div></div>
+        <div class="skill-groups reveal" id="skillGroups"></div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projects" data-section="projects">
+      <div class="container">
+        <div class="section-head reveal"><div><span class="eyebrow">Selected work</span><h2 class="serif">Little things, <span class="italic">big ideas.</span></h2></div><p>A selection of projects and experiments. Each one is a chance to learn something new and make an idea real.</p></div>
+        <div class="filters reveal" id="projectFilters" aria-label="Filter projects"></div>
+        <div class="project-grid" id="projectGrid"></div>
+      </div>
+    </section>
+
+    <section class="section education-section" id="education" data-section="education">
+      <div class="container education-grid">
+        <div class="education-intro reveal"><span class="eyebrow">The journey so far</span><h2 class="serif">Learning is a <span class="italic">lifetime thing.</span></h2><p>Every class, project and new experience adds another layer. Here's a little of my learning journey.</p></div>
+        <div class="timeline reveal" id="educationTimeline"></div>
+      </div>
+    </section>
+
+    <section class="section experience-section hidden-section" id="experience" data-section="experience">
+      <div class="container"><div class="section-head reveal"><div><span class="eyebrow">Along the way</span><h2 class="serif">Experience & <span class="italic">milestones.</span></h2></div><p>Experiences that helped shape how I think, collaborate and create.</p></div><div class="experience-grid" id="experienceGrid"></div></div>
+    </section>
+
+    <section class="section personal-section" id="personal" data-section="personal">
+      <div class="container personal-wrap">
+        <div class="personal-copy reveal"><span class="eyebrow">Beyond the screen</span><h2 class="serif">A few things that make me <span class="italic">me.</span></h2><p id="personalBody">I believe a good creative life has room for curiosity outside the work too. These are a few interests, experiments and little reminders that keep me inspired.</p><div class="interest-list" id="interestList"></div></div>
+        <div class="personal-board reveal"><span class="board-flower" aria-hidden="true">✿</span><div class="board-card"><small>A note to self</small><p id="personalQuote">Stay curious. Make things with care. Leave room for wonder.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" data-section="contact">
+      <div class="container"><div class="contact-box reveal">
+        <div class="contact-copy"><span class="eyebrow">Say hello</span><h2 class="serif">Have a good idea? Let's <span class="italic">talk.</span></h2><p id="contactIntro">Have a project in mind, a question, or simply want to connect? My inbox is always open for thoughtful conversations.</p><a class="contact-email" id="contactEmail" href="mailto:hello@example.com"><span>✉</span><span id="contactEmailText">hello@example.com</span></a><div class="social-row" id="socialLinks"></div><div style="margin-top:23px"><button class="btn btn-outline" id="resumeButton" type="button">Download resume <span aria-hidden="true">↓</span></button></div></div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row"><div class="field"><label for="contactName">Your name</label><input id="contactName" name="name" type="text" placeholder="Jane Doe" required maxlength="80" /></div><div class="field"><label for="contactFrom">Your email</label><input id="contactFrom" name="email" type="email" placeholder="jane@example.com" required maxlength="120" /></div></div>
+          <div class="field"><label for="contactSubject">Subject</label><input id="contactSubject" name="subject" type="text" placeholder="A little hello..." required maxlength="120" /></div>
+          <div class="field"><label for="contactMessage">Your message</label><textarea id="contactMessage" name="message" placeholder="Tell me what's on your mind..." required maxlength="3000"></textarea></div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite">This form opens your email app with the message ready to send.</div>
+          <button class="btn btn-primary" type="submit">Prepare email <span aria-hidden="true">↗</span></button>
+        </form>
+      </div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-wrap"><span>© <span id="yearNow"></span> <span id="footerName">Your Name</span>. Made with care.</span><span class="footer-signoff">A little creativity goes a long way ♡</span><a class="back-top" href="#top">Back to top ↑</a></div></footer>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="customizer" id="customizer" aria-label="Portfolio customization panel" aria-hidden="true">
+    <div class="customizer-head"><div><small>Make it yours</small><h2>Portfolio studio</h2></div><button class="drawer-close" id="closeCustomizer" aria-label="Close customization panel">×</button></div>
+    <div class="customizer-tabs" role="tablist"><button class="customizer-tab active" data-tab="profile" role="tab" aria-selected="true">Profile</button><button class="customizer-tab" data-tab="design" role="tab" aria-selected="false">Design</button><button class="customizer-tab" data-tab="sections" role="tab" aria-selected="false">Sections</button><button class="customizer-tab" data-tab="content" role="tab" aria-selected="false">Content</button><button class="customizer-tab" data-tab="projects" role="tab" aria-selected="false">Projects</button></div>
+    <div class="customizer-body">
+      <div class="panel-section active" data-panel="profile">
+        <p class="panel-intro">Update the essentials. Your edits are saved in this browser automatically.</p>
+        <div class="custom-field"><label for="editName">Display name</label><input id="editName" type="text" placeholder="Your Name" /></div>
+        <div class="custom-field"><label for="editTitle">Professional title</label><input id="editTitle" type="text" placeholder="Creative Developer" /></div>
+        <div class="custom-field"><label for="editKicker">Small intro label</label><input id="editKicker" type="text" placeholder="A little creative, a little curious" /></div>
+        <div class="custom-field"><label for="editIntro">Short introduction</label><textarea id="editIntro" placeholder="A short introduction..." maxlength="500"></textarea></div>
+        <div class="custom-field"><label for="editLocation">Location / availability line</label><input id="editLocation" type="text" placeholder="Based in ..." /></div>
+        <div class="custom-field"><label for="editEmail">Contact email</label><input id="editEmail" type="email" placeholder="hello@example.com" /></div>
+        <div class="custom-field"><label for="profileUpload">Profile photograph</label><input id="profileUpload" type="file" accept="image/*" /><span class="file-note">Choose a portrait image. It stays in this browser on this device.</span></div>
+        <div class="custom-field"><label for="resumeUpload">Resume / CV file</label><input id="resumeUpload" type="file" accept=".pdf,.doc,.docx" /><span class="file-note" id="resumeNote">No resume added yet. Upload a file to enable the download button.</span></div>
+        <h3 class="panel-title">Social links</h3>
+        <div class="custom-field"><label for="editLinkedin">LinkedIn URL</label><input id="editLinkedin" type="url" placeholder="https://linkedin.com/in/yourname" /></div>
+        <div class="custom-field"><label for="editGithub">GitHub URL</label><input id="editGithub" type="url" placeholder="https://github.com/yourname" /></div>
+        <div class="custom-field"><label for="editInstagram">Instagram URL (optional)</label><input id="editInstagram" type="url" placeholder="https://instagram.com/yourname" /></div>
+      </div>
+      <div class="panel-section" data-panel="design">
+        <p class="panel-intro">Choose a visual mood. Theme and mode changes apply across the entire portfolio.</p>
+        <h3 class="panel-title">Color story</h3>
+        <div class="theme-options">
+          <button class="theme-choice active" data-theme-choice="blush"><span class="swatches"><i style="background:#fff9f5"></i><i style="background:#f4c7d5"></i><i style="background:#493642"></i></span><strong>Blush Elegance</strong><small>Rose · cream · plum</small></button>
+          <button class="theme-choice" data-theme-choice="lavender"><span class="swatches"><i style="background:#fbf9ff"></i><i style="background:#e8dff5"></i><i style="background:#41364f"></i></span><strong>Lavender Dream</strong><small>Soft · airy · calm</small></button>
+          <button class="theme-choice" data-theme-choice="luxe"><span class="swatches"><i style="background:#faf7f1"></i><i style="background:#e8decd"></i><i style="background:#403b34"></i></span><strong>Minimal Luxe</strong><small>Warm · timeless · refined</small></button>
+        </div>
+        <div class="mode-row"><div><strong>Dark mode</strong><small>Switch to a softer evening palette</small></div><label class="switch"><input type="checkbox" id="darkModeSwitch" /><span></span></label></div>
+        <h3 class="panel-title">Motion</h3>
+        <div class="mode-row"><div><strong>Subtle reveal animations</strong><small>Respect reduced-motion system settings</small></div><label class="switch"><input type="checkbox" id="motionSwitch" checked /><span></span></label></div>
+        <h3 class="panel-title">Personalize the details</h3>
+        <div class="custom-field"><label for="bodyFontSelect">Body font</label><select id="bodyFontSelect"><option value="DM Sans">DM Sans</option><option value="Inter">Inter</option><option value="Manrope">Manrope</option></select></div>
+        <div class="custom-field"><label for="headingFontSelect">Heading font</label><select id="headingFontSelect"><option value="Playfair Display">Playfair Display</option><option value="Cormorant Garamond">Cormorant Garamond</option><option value="DM Serif Display">DM Serif Display</option></select></div>
+        <div class="custom-field"><label for="fontScaleRange">Overall text scale <span id="fontScaleValue">100%</span></label><input id="fontScaleRange" type="range" min="90" max="112" step="1" value="100" /></div>
+        <div class="custom-field"><label for="radiusRange">Card corner roundness <span id="radiusValue">24 px</span></label><input id="radiusRange" type="range" min="8" max="34" step="1" value="24" /></div>
+        <h3 class="panel-title">Custom colors</h3>
+        <p class="file-note">Override the selected theme with your own colors. Change the theme again to restore its original palette.</p>
+        <div class="form-row"><div class="custom-field"><label for="customPrimary">Primary</label><input id="customPrimary" type="color" value="#e8a9bd" /></div><div class="custom-field"><label for="customAccent">Accent</label><input id="customAccent" type="color" value="#f4c7d5" /></div></div>
+        <div class="form-row"><div class="custom-field"><label for="customBackground">Background</label><input id="customBackground" type="color" value="#fff9f5" /></div><div class="custom-field"><label for="customText">Text</label><input id="customText" type="color" value="#493642" /></div></div>
+        <p class="file-note" style="margin-top:15px">For the most readable result, keep strong contrast between your background and text colors.</p>
+      </div>
+      <div class="panel-section" data-panel="sections">
+        <p class="panel-intro">Turn sections on or off, or move them to change the order on the page. Home and Contact stay available.</p>
+        <div id="sectionControls"></div>
+      </div>
+      <div class="panel-section" data-panel="content">
+        <p class="panel-intro">Keep the words true to you. Add only details you are comfortable sharing publicly.</p>
+        <h3 class="panel-title">About</h3>
+        <div class="custom-field"><label for="editAboutLead">About lead</label><textarea id="editAboutLead" maxlength="350"></textarea></div>
+        <div class="custom-field"><label for="editAboutBody">About paragraph</label><textarea id="editAboutBody" maxlength="1000"></textarea></div>
+        <div class="custom-field"><label for="editAboutQuote">Personal philosophy / quote</label><input id="editAboutQuote" type="text" maxlength="180" /></div>
+        <div class="custom-field"><label for="editNow">Currently doing</label><input id="editNow" type="text" maxlength="70" /></div>
+        <h3 class="panel-title">Skills & categories</h3>
+        <div class="custom-list" id="skillEditor"></div>
+        <div class="add-form"><h4>Add a skill</h4><div class="custom-field"><label for="newSkillGroup">Category</label><select id="newSkillGroup"><option>Programming</option><option>Web development</option><option>Tools & technology</option><option>Creative</option><option>People skills</option></select></div><div class="custom-field"><label for="newSkillName">Skill name</label><input id="newSkillName" placeholder="e.g. TypeScript" maxlength="40" /></div><button class="btn btn-primary" id="addSkill" type="button">Add skill +</button></div>
+        <h3 class="panel-title">Education</h3><div class="custom-list" id="educationEditor"></div>
+        <div class="add-form"><h4>Add education</h4><div class="custom-field"><label for="newEduDegree">Qualification / degree</label><input id="newEduDegree" placeholder="e.g. Bachelor's degree" maxlength="90" /></div><div class="custom-field"><label for="newEduSchool">Institution</label><input id="newEduSchool" placeholder="Institution name" maxlength="100" /></div><div class="custom-field"><label for="newEduDate">Year / duration</label><input id="newEduDate" placeholder="2024 — 2028" maxlength="40" /></div><div class="custom-field"><label for="newEduDesc">Details (optional)</label><input id="newEduDesc" placeholder="Relevant focus or details" maxlength="180" /></div><button class="btn btn-primary" id="addEducation" type="button">Add education +</button></div>
+        <h3 class="panel-title">Experience & achievements</h3><div class="custom-list" id="experienceEditor"></div>
+        <div class="add-form"><h4>Add an achievement or experience</h4><div class="custom-field"><label for="newExpTitle">Title</label><input id="newExpTitle" placeholder="Award, workshop, internship..." maxlength="100" /></div><div class="custom-field"><label for="newExpOrg">Organization / context</label><input id="newExpOrg" placeholder="Organization" maxlength="100" /></div><div class="custom-field"><label for="newExpDate">Date</label><input id="newExpDate" placeholder="2025" maxlength="40" /></div><div class="custom-field"><label for="newExpDesc">Description</label><input id="newExpDesc" placeholder="What did you do or learn?" maxlength="220" /></div><button class="btn btn-primary" id="addExperience" type="button">Add entry +</button></div>
+        <h3 class="panel-title">Personal section</h3>
+        <div class="custom-field"><label for="editPersonalBody">Description</label><textarea id="editPersonalBody" maxlength="500"></textarea></div>
+        <div class="custom-field"><label for="editPersonalQuote">Personal quote</label><textarea id="editPersonalQuote" maxlength="220"></textarea></div>
+        <div class="custom-field"><label for="editInterests">Interests (comma separated)</label><input id="editInterests" type="text" placeholder="Design, reading, photography" /></div>
+      </div>
+      <div class="panel-section" data-panel="projects">
+        <p class="panel-intro">Add your own projects and case studies. Keep descriptions accurate and link only to pages that are live.</p>
+        <div class="custom-list" id="projectEditor"></div>
+        <div class="add-form"><h4>Add a project</h4>
+          <div class="custom-field"><label for="newProjectTitle">Project title</label><input id="newProjectTitle" placeholder="Project name" maxlength="90" /></div>
+          <div class="custom-field"><label for="newProjectCategory">Category</label><input id="newProjectCategory" placeholder="Web app, UI/UX, automation..." maxlength="45" /></div>
+          <div class="custom-field"><label for="newProjectDesc">Short description</label><textarea id="newProjectDesc" placeholder="What does it do?" maxlength="300"></textarea></div>
+          <div class="custom-field"><label for="newProjectTech">Technologies (comma separated)</label><input id="newProjectTech" placeholder="React, TypeScript, Figma" maxlength="180" /></div>
+          <div class="custom-field"><label for="newProjectProblem">Problem / objective</label><textarea id="newProjectProblem" placeholder="The problem this project aims to solve..." maxlength="400"></textarea></div>
+          <div class="custom-field"><label for="newProjectFeatures">Key features</label><textarea id="newProjectFeatures" placeholder="Describe the main features..." maxlength="500"></textarea></div>
+          <div class="custom-field"><label for="newProjectChallenges">Challenges / learnings</label><textarea id="newProjectChallenges" placeholder="What did you learn?" maxlength="400"></textarea></div>
+          <div class="custom-field"><label for="newProjectGithub">GitHub URL (optional)</label><input id="newProjectGithub" type="url" placeholder="https://github.com/..." /></div>
+          <div class="custom-field"><label for="newProjectDemo">Live demo URL (optional)</label><input id="newProjectDemo" type="url" placeholder="https://..." /></div>
+          <div class="custom-field"><label for="newProjectImage">Project image (optional)</label><input id="newProjectImage" type="file" accept="image/*" /></div>
+          <button class="btn btn-primary" id="addProject" type="button">Add project +</button>
+        </div>
+      </div>
+    </div>
+    <div class="panel-footer"><small>Changes save automatically on this device.</small><button class="reset-btn" id="resetPortfolio" type="button">Reset all edits</button><button class="btn btn-primary" id="doneCustomizer" type="button">Done ✓</button></div>
+  </aside>
+
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><article class="project-modal"><div class="modal-top" id="modalTop"><button class="modal-close" id="closeProjectModal" aria-label="Close project details">×</button><div class="modal-cover-title serif" id="modalCoverTitle">Project title</div></div><div class="modal-content"><span class="eyebrow" id="modalCategory">Project category</span><h2 id="modalTitle">Project title</h2><p id="modalDescription"></p><div class="detail-grid"><div class="detail-block"><h4>Problem & objective</h4><p id="modalProblem"></p></div><div class="detail-block"><h4>Key features</h4><p id="modalFeatures"></p></div><div class="detail-block"><h4>Tools & technologies</h4><p id="modalTech"></p></div><div class="detail-block"><h4>Challenges & learnings</h4><p id="modalChallenges"></p></div></div><div class="modal-links" id="modalLinks"></div></div></article></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+      const STORAGE_KEY = 'aestheticPortfolioStudio.v1';
+      const defaultData = {
+        profile: { name: 'Your Name', title: 'Creative Developer & Curious Mind', kicker: 'A little creative, a little curious', intro: 'I enjoy turning thoughtful ideas into meaningful digital experiences, with a balance of creativity, clarity and a little bit of curiosity.', location: 'Based wherever creativity takes me', currently: 'Creating & learning', email: 'hello@example.com', linkedin: '', github: '', instagram: '', photo: '', photoName: '', resume: '', resumeName: '' },
+        about: { lead: "I'm a creative thinker who loves learning, building and finding thoughtful ways to solve everyday problems.", body: 'This space is where I bring together the things I care about: ideas worth exploring, details worth refining and experiences that make technology feel a little more human. I\'m always learning, experimenting and looking for the next interesting challenge.', quote: 'Good work comes from curiosity, intention and the courage to keep exploring.', facts: [['What I value','Curiosity & craft'],['What I enjoy','Ideas into reality'],['My mindset','Always learning'],['My north star','Meaningful work']] },
+        skills: [
+          { name: 'Programming', items: [] },
+          { name: 'Web development', items: [] },
+          { name: 'Tools & technology', items: [] },
+          { name: 'Creative & people skills', items: [] }
+        ],
+        projects: [],
+        education: [],
+        experience: [],
+        personal: { body: 'I believe a good creative life has room for curiosity outside the work too. These are a few interests, experiments and little reminders that keep me inspired.', quote: 'Stay curious. Make things with care. Leave room for wonder.', interests: ['Creative experiments','Learning something new','Good design','Little adventures'] },
+        settings: { theme: 'blush', mode: 'light', motion: true, design: {bodyFont:'DM Sans',headingFont:'Playfair Display',fontScale:100,radius:24}, customColors: {}, sections: { home: true, about: true, skills: true, projects: true, education: true, experience: true, personal: true, contact: true }, order: ['home','about','skills','projects','education','experience','personal','contact'] }
+      };
+      const clone = obj => JSON.parse(JSON.stringify(obj));
+      let data = loadData();
+      let toastTimer;
+      const $ = id => document.getElementById(id);
+      const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      const safeUrl = value => { try { const u = new URL(value); return ['http:','https:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
+      function loadData() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+          if (!saved) return clone(defaultData);
+          return { ...clone(defaultData), ...saved, profile: {...defaultData.profile, ...(saved.profile||{})}, about: {...defaultData.about, ...(saved.about||{})}, personal: {...defaultData.personal, ...(saved.personal||{})}, settings: {...defaultData.settings, ...(saved.settings||{}), design:{...defaultData.settings.design,...((saved.settings||{}).design||{})}, customColors:{...((saved.settings||{}).customColors||{})}, sections: {...defaultData.settings.sections, ...((saved.settings||{}).sections||{})} } };
+        } catch { return clone(defaultData); }
+      }
+      function saveData(showToast=false) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); if (showToast) toast('Your changes are saved on this device.'); }
+        catch (err) { toast('Storage is full. Try a smaller image or remove an uploaded file.', true); }
+      }
+      function toast(message, error=false) { const t=$('toast'); t.textContent=message; t.style.background=error?'#9f4055':'var(--text)'; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2800); }
+      function initials(name) { return (name||'Y').trim().split(/\s+/).slice(0,2).map(x=>x[0]||'').join('').toUpperCase() || 'Y'; }
+      function renderAll() { applyTheme(); renderProfile(); renderAbout(); renderSkills(); renderProjects(); renderEducation(); renderExperience(); renderPersonal(); renderSections(); renderSocial(); hydrateEditor(); renderSectionControls(); updateResumeButton(); }
+      function applyTheme() {
+        document.body.dataset.theme=data.settings.theme||'blush'; document.body.dataset.mode=data.settings.mode||'light';
+        const d=data.settings.design||{}; document.body.style.setProperty('--sans', `\"${d.bodyFont||'DM Sans'}\", Arial, sans-serif`); document.body.style.setProperty('--serif', `\"${d.headingFont||'Playfair Display'}\", Georgia, serif`); document.body.style.setProperty('--font-scale', String((d.fontScale||100)/100)); document.body.style.setProperty('--radius', `${d.radius||24}px`);
+        const c=data.settings.customColors||{}; const vars={primary:'--primary',accent:'--accent',background:'--bg',text:'--text'}; Object.entries(vars).forEach(([key,cssVar])=>{if(c[key])document.body.style.setProperty(cssVar,c[key]);else document.body.style.removeProperty(cssVar);});
+        $('darkModeSwitch').checked=data.settings.mode==='dark'; $('motionSwitch').checked=data.settings.motion!==false;
+        $('bodyFontSelect').value=d.bodyFont||'DM Sans'; $('headingFontSelect').value=d.headingFont||'Playfair Display'; $('fontScaleRange').value=d.fontScale||100; $('fontScaleValue').textContent=`${d.fontScale||100}%`; $('radiusRange').value=d.radius||24; $('radiusValue').textContent=`${d.radius||24} px`;
+        const cs=data.settings.customColors||{}; const defaults={blush:{primary:'#e8a9bd',accent:'#f4c7d5',background:data.settings.mode==='dark'?'#201b22':'#fff9f5',text:data.settings.mode==='dark'?'#f6edf1':'#493642'},lavender:{primary:'#bca9df',accent:'#e8dff5',background:data.settings.mode==='dark'?'#201b22':'#fbf9ff',text:data.settings.mode==='dark'?'#f6edf1':'#41364f'},luxe:{primary:'#c9b99e',accent:'#e8decd',background:data.settings.mode==='dark'?'#201b22':'#faf7f1',text:data.settings.mode==='dark'?'#f6edf1':'#403b34'}}[data.settings.theme||'blush'];
+        Object.entries({customPrimary:'primary',customAccent:'accent',customBackground:'background',customText:'text'}).forEach(([id,key])=>$(id).value=cs[key]||defaults[key]);
+        document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===data.settings.theme)); document.documentElement.style.scrollBehavior=data.settings.motion===false?'auto':'smooth';
+      }
+      function renderProfile() {
+        const p=data.profile; document.title=`${p.name||'Your Name'} — Personal Portfolio`; $('brandName').textContent=p.name||'Your Name'; $('brandMark').textContent=(initials(p.name).slice(0,1)||'Y')+'.'; $('heroName').textContent=(p.name||'Your Name')+'.'; $('heroTitle').textContent=p.title||'Creative Developer'; $('heroKicker').textContent=p.kicker||'A little creative, a little curious'; $('heroIntro').textContent=p.intro||''; $('heroLocation').textContent=p.location||''; $('floatingNow').textContent=p.currently||'Creating & learning'; $('footerName').textContent=p.name||'Your Name'; $('contactEmailText').textContent=p.email||'Add your email'; $('contactEmail').href=p.email?`mailto:${p.email}`:'#'; $('portraitMonogram').textContent=initials(p.name).slice(0,1)+'.';
+        const old=$('portraitPhoto'); if(old) old.remove(); if(p.photo) { const img=document.createElement('img'); img.id='portraitPhoto'; img.alt=`Portrait of ${p.name||'portfolio owner'}`; img.src=p.photo; $('portraitInner').appendChild(img); }
+      }
+      function renderAbout() { $('aboutLead').textContent=data.about.lead; $('aboutBody').textContent=data.about.body; $('aboutQuote').textContent=data.about.quote; $('aboutFacts').innerHTML=(data.about.facts||[]).map(([k,v])=>`<div class="fact-card"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join(''); }
+      const skillIcons=['⌘','◇','✳','♡','↗','✿'];
+      function renderSkills() { $('skillGroups').innerHTML=data.skills.length?data.skills.map((g,i)=>`<article class="skill-card"><div class="skill-card-top"><span class="skill-icon" aria-hidden="true">${skillIcons[i%skillIcons.length]}</span><span class="skill-index">0${i+1}</span></div><h3>${esc(g.name)}</h3><div class="skill-tags">${(g.items||[]).map(s=>`<span class="skill-tag">${esc(s)}</span>`).join('') || '<span class="skill-tag">Add via Customize</span>'}</div></article>`).join(''):'<div class="empty-state"><strong>Your toolkit starts here.</strong>Add skills in Customize → Content.</div>'; }
+      function projectArt(project) { if(project.image) return `<img class="project-image" src="${project.image}" alt="${esc(project.title)} project preview" />`; return `<div class="cover-art" aria-hidden="true"><div class="cover-top"><span class="cover-dots"><i></i><i></i><i></i></span><span class="cover-label">A closer look</span></div><div class="cover-line wide"></div><div class="cover-line mid"></div><div class="cover-line" style="width:67%"></div><div class="cover-metrics"><span></span><span></span><span></span></div></div><span class="cover-orbit">✳</span>`; }
+      function renderProjects() {
+        const cats=['All',...new Set(data.projects.map(p=>p.category||'Other'))]; $('projectFilters').innerHTML=cats.map((c,i)=>`<button class="filter-btn ${i===0?'active':''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
+        $('projectGrid').innerHTML=data.projects.length?data.projects.map((p,i)=>`<article class="project-card" data-project-card data-category="${esc(p.category||'Other')}"><div class="project-cover">${projectArt(p)}</div><div class="project-content"><div class="project-meta"><span>${esc(p.category||'Project')}</span><span>0${i+1} / ${String(data.projects.length).padStart(2,'0')}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="project-bottom"><div class="tech-list">${(p.tech||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div><button class="project-open" data-open-project="${esc(p.id)}" aria-label="View details for ${esc(p.title)}">↗</button></div></div></article>`).join(''):'<div class="empty-state"><strong>Your next idea belongs here.</strong>Add your first project from the Customize panel to bring this section to life.</div>';
+      }
+      function renderEducation() { $('educationTimeline').innerHTML=data.education.length?data.education.map(e=>`<article class="timeline-item"><span class="timeline-date">${esc(e.date||'Year not set')}</span><h3>${esc(e.degree)}</h3><div class="institution">${esc(e.school)}</div>${e.description?`<p>${esc(e.description)}</p>`:''}</article>`).join(''):'<article class="timeline-item"><span class="timeline-date">Your timeline</span><h3>Add your education</h3><div class="institution">Your school, college or learning journey</div><p>Open Customize → Content to add qualifications and dates. This placeholder is only a prompt, not a claimed qualification.</p></article>'; }
+      function renderExperience() { const has=data.experience.length>0; $('experience').classList.toggle('hidden-section',!has||!data.settings.sections.experience); $('experienceGrid').innerHTML=data.experience.map(e=>`<article class="experience-card"><span>${esc(e.date||'Milestone')}</span><h3>${esc(e.title)}</h3><div class="institution">${esc(e.org||'')}</div><p>${esc(e.description||'')}</p></article>`).join(''); }
+      function renderPersonal() { $('personalBody').textContent=data.personal.body; $('personalQuote').textContent=data.personal.quote; $('interestList').innerHTML=(data.personal.interests||[]).map(i=>`<span>${esc(i)}</span>`).join(''); }
+      function renderSocial() { const links=[['LinkedIn',data.profile.linkedin,'in'],['GitHub',data.profile.github,'⌘'],['Instagram',data.profile.instagram,'◎']].filter(x=>safeUrl(x[1])); $('socialLinks').innerHTML=links.map(([label,url,icon])=>`<a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label}" title="${label}">${icon}</a>`).join(''); }
+      const sectionLabels={home:'Home / Hero',about:'About me',skills:'Skills & expertise',projects:'Projects / work',education:'Education',experience:'Experience & achievements',personal:'Creative / personal',contact:'Contact'};
+      function renderSections() {
+        Object.entries(data.settings.sections).forEach(([id,show])=>{const el=document.querySelector(`[data-section="${id}"]`);if(el) el.classList.toggle('hidden-section',!show||(id==='experience'&&!data.experience.length));});
+        const main=$('mainContent'); const sections=[...main.querySelectorAll(':scope > section[data-section]')]; const order=data.settings.order||defaultData.settings.order;
+        order.forEach(id=>{const s=sections.find(el=>el.dataset.section===id);if(s)main.appendChild(s);});
+        const navLabels={home:'Home',about:'About',skills:'Skills',projects:'Work',education:'Education',experience:'Experience',personal:'Personal',contact:'Contact'};
+        $('mainNav').innerHTML=order.filter(id=>data.settings.sections[id]&&!(id==='experience'&&!data.experience.length)).map(id=>`<a href="#${id}">${navLabels[id]||id}</a>`).join('');
+        observeReveals();
+      }
+      function renderSectionControls() { const list=$('sectionControls'); list.innerHTML=(data.settings.order||defaultData.settings.order).map((id,i)=>`<div class="section-control"><div><strong>${sectionLabels[id]}</strong><small>${id==='experience'&&!data.experience.length?'Appears after an entry is added':(data.settings.sections[id]?'Visible on page':'Hidden from page')}</small></div><div style="display:flex;align-items:center;gap:8px"><label class="switch"><input type="checkbox" data-section-toggle="${id}" ${data.settings.sections[id]?'checked':''} ${['home','contact'].includes(id)?'disabled':''}/><span></span></label><span class="order-buttons"><button class="mini-btn" data-order="up" data-id="${id}" aria-label="Move ${sectionLabels[id]} up" ${i===0?'disabled':''}>↑</button><button class="mini-btn" data-order="down" data-id="${id}" aria-label="Move ${sectionLabels[id]} down" ${i===data.settings.order.length-1?'disabled':''}>↓</button></span></div></div>`).join(''); }
+      function hydrateEditor() { const p=data.profile,a=data.about;
+        const map={editName:p.name,editTitle:p.title,editKicker:p.kicker,editIntro:p.intro,editLocation:p.location,editEmail:p.email,editLinkedin:p.linkedin,editGithub:p.github,editInstagram:p.instagram,editAboutLead:a.lead,editAboutBody:a.body,editAboutQuote:a.quote,editNow:p.currently,editPersonalBody:data.personal.body,editPersonalQuote:data.personal.quote,editInterests:(data.personal.interests||[]).join(', ')};
+        Object.entries(map).forEach(([id,val])=>{const el=$(id);if(el&&document.activeElement!==el)el.value=val||'';});
+        $('resumeNote').textContent=p.resumeName?`Current file: ${p.resumeName}`:'No resume added yet. Upload a file to enable the download button.';
+        $('skillEditor').innerHTML=data.skills.map((g,gi)=>`<div class="custom-list-item"><div><strong>${esc(g.name)}</strong><small>${(g.items||[]).map(esc).join(' · ')||'No skills yet'}</small></div><div class="mini-actions"><button class="mini-btn" data-edit-skill="${gi}" title="Edit skills">✎</button><button class="mini-btn danger" data-delete-skill="${gi}" title="Remove category">×</button></div></div>`).join('');
+        $('educationEditor').innerHTML=data.education.map((e,i)=>`<div class="custom-list-item"><div><strong>${esc(e.degree)}</strong><small>${esc(e.school)} · ${esc(e.date)}</small></div><div class="mini-actions"><button class="mini-btn" data-edit-edu="${i}" aria-label="Edit education">✎</button><button class="mini-btn danger" data-delete-edu="${i}" aria-label="Remove education">×</button></div></div>`).join('')||'<span class="file-note">No education entries added yet.</span>';
+        $('experienceEditor').innerHTML=data.experience.map((e,i)=>`<div class="custom-list-item"><div><strong>${esc(e.title)}</strong><small>${esc(e.org)} · ${esc(e.date)}</small></div><div class="mini-actions"><button class="mini-btn" data-edit-exp="${i}" aria-label="Edit entry">✎</button><button class="mini-btn danger" data-delete-exp="${i}" aria-label="Remove entry">×</button></div></div>`).join('')||'<span class="file-note">No entries yet. The public section stays hidden until you add one.</span>';
+        $('projectEditor').innerHTML=data.projects.map((p,i)=>`<div class="custom-list-item"><div><strong>${esc(p.title)}</strong><small>${esc(p.category||'Project')} · ${(p.tech||[]).map(esc).join(', ')}</small></div><div class="mini-actions"><button class="mini-btn" data-edit-project="${esc(p.id)}" aria-label="Edit ${esc(p.title)}">✎</button><button class="mini-btn danger" data-delete-project="${esc(p.id)}" aria-label="Remove ${esc(p.title)}">×</button></div></div>`).join('')||'<span class="file-note">No projects yet. Add your first one below.</span>';
+      }
+      function updateResumeButton() { $('resumeButton').disabled=false; $('resumeButton').style.opacity=data.profile.resume?1:.8; $('resumeButton').title=data.profile.resume?'Download your resume':'Upload a resume in Customize → Profile'; }
+      function openCustomizer(tab='profile') { $('customizer').classList.add('open'); $('drawerBackdrop').classList.add('open'); $('customizer').setAttribute('aria-hidden','false'); document.body.classList.add('no-scroll'); switchTab(tab); }
+      function closeCustomizer() { $('customizer').classList.remove('open'); $('drawerBackdrop').classList.remove('open'); $('customizer').setAttribute('aria-hidden','true'); document.body.classList.remove('no-scroll'); }
+      function switchTab(tab) { document.querySelectorAll('.customizer-tab').forEach(b=>{const active=b.dataset.tab===tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));}); document.querySelectorAll('.panel-section').forEach(p=>p.classList.toggle('active',p.dataset.panel===tab)); }
+      function setTheme(theme) { data.settings.theme=theme; data.settings.customColors={}; applyTheme(); saveData(); }
+      function setMode(mode) { data.settings.mode=mode; applyTheme(); saveData(); }
+      function updateProfileField(id,key,transform=v=>v) { $(id).addEventListener('input',e=>{data.profile[key]=transform(e.target.value);saveData();renderProfile();renderSocial();}); }
+      function bindEvents() {
+        $('openCustomizer').addEventListener('click',()=>openCustomizer('profile')); $('closeCustomizer').addEventListener('click',closeCustomizer); $('doneCustomizer').addEventListener('click',()=>{saveData(true);closeCustomizer();}); $('drawerBackdrop').addEventListener('click',closeCustomizer);
+        $('mobileToggle').addEventListener('click',()=>{const nav=$('mainNav');const open=nav.classList.toggle('open');$('mobileToggle').setAttribute('aria-expanded',String(open));});
+        $('mainNav').addEventListener('click',e=>{if(e.target.closest('a')){$('mainNav').classList.remove('open');$('mobileToggle').setAttribute('aria-expanded','false');}});
+        $('modeToggle').addEventListener('click',()=>setMode(data.settings.mode==='dark'?'light':'dark'));
+        document.querySelectorAll('.customizer-tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+        document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeChoice)));
+        $('darkModeSwitch').addEventListener('change',e=>setMode(e.target.checked?'dark':'light'));
+        $('motionSwitch').addEventListener('change',e=>{data.settings.motion=e.target.checked;saveData();applyMotion();});
+        $('bodyFontSelect').addEventListener('change',e=>{data.settings.design.bodyFont=e.target.value;applyTheme();saveData();}); $('headingFontSelect').addEventListener('change',e=>{data.settings.design.headingFont=e.target.value;applyTheme();saveData();}); $('fontScaleRange').addEventListener('input',e=>{data.settings.design.fontScale=Number(e.target.value);$('fontScaleValue').textContent=`${e.target.value}%`;applyTheme();saveData();}); $('radiusRange').addEventListener('input',e=>{data.settings.design.radius=Number(e.target.value);$('radiusValue').textContent=`${e.target.value} px`;applyTheme();saveData();});
+        [['customPrimary','primary'],['customAccent','accent'],['customBackground','background'],['customText','text']].forEach(([id,key])=>$(id).addEventListener('input',e=>{data.settings.customColors[key]=e.target.value;applyTheme();saveData();}));
+        updateProfileField('editName','name'); updateProfileField('editTitle','title'); updateProfileField('editKicker','kicker'); updateProfileField('editIntro','intro'); updateProfileField('editLocation','location'); updateProfileField('editEmail','email'); updateProfileField('editLinkedin','linkedin'); updateProfileField('editGithub','github'); updateProfileField('editInstagram','instagram');
+        $('editAboutLead').addEventListener('input',e=>{data.about.lead=e.target.value;saveData();renderAbout();}); $('editAboutBody').addEventListener('input',e=>{data.about.body=e.target.value;saveData();renderAbout();}); $('editAboutQuote').addEventListener('input',e=>{data.about.quote=e.target.value;saveData();renderAbout();}); $('editNow').addEventListener('input',e=>{data.profile.currently=e.target.value;$('floatingNow').textContent=e.target.value;saveData();});
+        $('editPersonalBody').addEventListener('input',e=>{data.personal.body=e.target.value;saveData();renderPersonal();}); $('editPersonalQuote').addEventListener('input',e=>{data.personal.quote=e.target.value;saveData();renderPersonal();}); $('editInterests').addEventListener('change',e=>{data.personal.interests=e.target.value.split(',').map(x=>x.trim()).filter(Boolean);saveData();renderPersonal();});
+        $('profileUpload').addEventListener('change',e=>readFile(e.target.files[0],result=>{data.profile.photo=result;data.profile.photoName=e.target.files[0].name;saveData();renderProfile();toast('Profile photo updated.');}));
+        $('resumeUpload').addEventListener('change',e=>{const file=e.target.files[0];if(!file)return;if(file.size>2*1024*1024){toast('Please choose a resume under 2 MB.',true);e.target.value='';return;}readFile(file,result=>{data.profile.resume=result;data.profile.resumeName=file.name;saveData();hydrateEditor();updateResumeButton();toast('Resume added.');});});
+        $('resumeButton').addEventListener('click',()=>{if(!data.profile.resume){openCustomizer('profile');toast('Upload your resume to enable this button.');return;}const a=document.createElement('a');a.href=data.profile.resume;a.download=data.profile.resumeName||'resume';document.body.appendChild(a);a.click();a.remove();});
+        $('addSkill').addEventListener('click',()=>{const name=$('newSkillName').value.trim(),group=$('newSkillGroup').value;if(!name){toast('Enter a skill name first.',true);return;}let g=data.skills.find(x=>x.name===group);if(!g){g={name:group,items:[]};data.skills.push(g);}g.items=(g.items||[]);if(!g.items.includes(name))g.items.push(name);$('newSkillName').value='';saveData();renderSkills();hydrateEditor();toast('Skill added.');});
+        $('addEducation').addEventListener('click',()=>{const degree=$('newEduDegree').value.trim(),school=$('newEduSchool').value.trim();if(!degree||!school){toast('Add a qualification and institution.',true);return;}data.education.push({degree,school,date:$('newEduDate').value.trim(),description:$('newEduDesc').value.trim()});['newEduDegree','newEduSchool','newEduDate','newEduDesc'].forEach(id=>$(id).value='');saveData();renderEducation();hydrateEditor();toast('Education added.');});
+        $('addExperience').addEventListener('click',()=>{const title=$('newExpTitle').value.trim();if(!title){toast('Add a title first.',true);return;}data.experience.push({title,org:$('newExpOrg').value.trim(),date:$('newExpDate').value.trim(),description:$('newExpDesc').value.trim()});['newExpTitle','newExpOrg','newExpDate','newExpDesc'].forEach(id=>$(id).value='');saveData();renderExperience();renderSectionControls();hydrateEditor();toast('Entry added.');});
+        $('addProject').addEventListener('click',()=>addProject());
+        $('sectionControls').addEventListener('change',e=>{const id=e.target.dataset.sectionToggle;if(!id)return;data.settings.sections[id]=e.target.checked;saveData();renderSections();renderSectionControls();});
+        $('sectionControls').addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(!b)return;const order=data.settings.order,index=order.indexOf(b.dataset.id),next=index+(b.dataset.order==='up'?-1:1);if(next<0||next>=order.length)return;[order[index],order[next]]=[order[next],order[index]];saveData();renderSections();renderSectionControls();});
+        $('skillEditor').addEventListener('click',e=>{const del=e.target.closest('[data-delete-skill]');const edit=e.target.closest('[data-edit-skill]');if(del){data.skills.splice(Number(del.dataset.deleteSkill),1);saveData();renderSkills();hydrateEditor();}else if(edit){const i=Number(edit.dataset.editSkill),g=data.skills[i],answer=prompt(`Edit ${g.name} skills. Separate each with commas:`,(g.items||[]).join(', '));if(answer!==null){g.items=answer.split(',').map(x=>x.trim()).filter(Boolean);saveData();renderSkills();hydrateEditor();}}});
+        $('educationEditor').addEventListener('click',e=>{const del=e.target.closest('[data-delete-edu]'),edit=e.target.closest('[data-edit-edu]');if(del){data.education.splice(Number(del.dataset.deleteEdu),1);saveData();renderEducation();hydrateEditor();}else if(edit){const i=Number(edit.dataset.editEdu),item=data.education[i];const degree=prompt('Qualification / degree:',item.degree);if(degree===null)return;const school=prompt('Institution:',item.school);if(school===null)return;const date=prompt('Year / duration:',item.date||'');if(date===null)return;const description=prompt('Details:',item.description||'');if(description===null)return;Object.assign(item,{degree:degree.trim(),school:school.trim(),date:date.trim(),description:description.trim()});saveData();renderEducation();hydrateEditor();}});
+        $('experienceEditor').addEventListener('click',e=>{const del=e.target.closest('[data-delete-exp]'),edit=e.target.closest('[data-edit-exp]');if(del){data.experience.splice(Number(del.dataset.deleteExp),1);saveData();renderExperience();renderSectionControls();hydrateEditor();}else if(edit){const i=Number(edit.dataset.editExp),item=data.experience[i];const title=prompt('Title:',item.title);if(title===null)return;const org=prompt('Organization / context:',item.org||'');if(org===null)return;const date=prompt('Date:',item.date||'');if(date===null)return;const description=prompt('Description:',item.description||'');if(description===null)return;Object.assign(item,{title:title.trim(),org:org.trim(),date:date.trim(),description:description.trim()});saveData();renderExperience();hydrateEditor();}});
+        $('projectEditor').addEventListener('click',e=>{const del=e.target.closest('[data-delete-project]'),edit=e.target.closest('[data-edit-project]');if(del){data.projects=data.projects.filter(p=>p.id!==del.dataset.deleteProject);saveData();renderProjects();hydrateEditor();}else if(edit){const p=data.projects.find(x=>x.id===edit.dataset.editProject);if(!p)return;const title=prompt('Project title:',p.title);if(title===null)return;const category=prompt('Category:',p.category||'');if(category===null)return;const description=prompt('Short description:',p.description||'');if(description===null)return;const tech=prompt('Technologies (comma separated):',(p.tech||[]).join(', '));if(tech===null)return;const problem=prompt('Problem / objective:',p.problem||'');if(problem===null)return;const features=prompt('Key features:',p.features||'');if(features===null)return;const challenges=prompt('Challenges / learnings:',p.challenges||'');if(challenges===null)return;const github=prompt('GitHub URL (optional):',p.github||'');if(github===null)return;const demo=prompt('Live demo URL (optional):',p.demo||'');if(demo===null)return;Object.assign(p,{title:title.trim(),category:category.trim(),description:description.trim(),tech:tech.split(',').map(x=>x.trim()).filter(Boolean),problem:problem.trim(),features:features.trim(),challenges:challenges.trim(),github:safeUrl(github),demo:safeUrl(demo)});saveData();renderProjects();hydrateEditor();}});
+        $('projectFilters').addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;document.querySelectorAll('.filter-btn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('[data-project-card]').forEach(card=>card.classList.toggle('hidden-section',b.dataset.filter!=='All'&&card.dataset.category!==b.dataset.filter));});
+        $('projectGrid').addEventListener('click',e=>{const b=e.target.closest('[data-open-project]');if(b)openProject(b.dataset.openProject);});
+        $('closeProjectModal').addEventListener('click',closeProject); $('projectModal').addEventListener('click',e=>{if(e.target===$('projectModal'))closeProject();}); document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeProject();closeCustomizer();}});
+        $('contactForm').addEventListener('submit',handleContact);
+        $('resetPortfolio').addEventListener('click',()=>{if(!confirm('Reset all portfolio edits on this device? This cannot be undone.'))return;localStorage.removeItem(STORAGE_KEY);data=clone(defaultData);renderAll();toast('Portfolio reset to the starter content.');});
+      }
+      function readFile(file,callback) { if(!file)return;if(file.size>2*1024*1024){toast('Please choose a file under 2 MB.',true);return;}const reader=new FileReader();reader.onload=()=>callback(String(reader.result));reader.onerror=()=>toast('Could not read this file.',true);reader.readAsDataURL(file); }
+      function addProject() {
+        const title=$('newProjectTitle').value.trim(),description=$('newProjectDesc').value.trim();if(!title||!description){toast('Add a project title and short description.',true);return;}
+        const project={id:`p-${Date.now()}-${Math.random().toString(16).slice(2,6)}`,title,category:$('newProjectCategory').value.trim()||'Other',description,tech:$('newProjectTech').value.split(',').map(x=>x.trim()).filter(Boolean),problem:$('newProjectProblem').value.trim()||'Add the problem this project aims to solve.',features:$('newProjectFeatures').value.trim()||'Add the key features of this project.',challenges:$('newProjectChallenges').value.trim()||'Add the challenges and learnings from this project.',github:safeUrl($('newProjectGithub').value),demo:safeUrl($('newProjectDemo').value),image:''};
+        const file=$('newProjectImage').files[0];const finish=()=>{data.projects.unshift(project);['newProjectTitle','newProjectCategory','newProjectDesc','newProjectTech','newProjectProblem','newProjectFeatures','newProjectChallenges','newProjectGithub','newProjectDemo','newProjectImage'].forEach(id=>$(id).value='');saveData();renderProjects();hydrateEditor();toast('Project added to your portfolio.');};if(file)readFile(file,r=>{project.image=r;finish();});else finish();
+      }
+      function openProject(id) { const p=data.projects.find(x=>x.id===id);if(!p)return;$('modalCategory').textContent=p.category||'Project';$('modalTitle').textContent=p.title;$('modalCoverTitle').textContent=p.title;$('modalDescription').textContent=p.description;$('modalProblem').textContent=p.problem||'—';$('modalFeatures').textContent=p.features||'—';$('modalTech').textContent=(p.tech||[]).join(', ')||'—';$('modalChallenges').textContent=p.challenges||'—';$('modalTop').style.backgroundImage=p.image?`linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15)),url("${p.image}")`:'';$('modalTop').style.backgroundSize='cover';$('modalTop').style.backgroundPosition='center';$('modalLinks').innerHTML=[p.github?`<a class="btn btn-outline" href="${safeUrl(p.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:'',p.demo?`<a class="btn btn-primary" href="${safeUrl(p.demo)}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>`:''].join('');$('projectModal').classList.add('open');document.body.classList.add('no-scroll');$('closeProjectModal').focus(); }
+      function closeProject() { $('projectModal').classList.remove('open');document.body.classList.remove('no-scroll');$('modalTop').style.backgroundImage=''; }
+      function handleContact(e) { e.preventDefault();const form=e.currentTarget,status=$('formStatus'),name=$('contactName').value.trim(),email=$('contactFrom').value.trim(),subject=$('contactSubject').value.trim(),message=$('contactMessage').value.trim();const validEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);if(!name||!email||!subject||!message){status.textContent='Please complete every field before preparing your email.';status.className='form-status error';return;}if(!validEmail){status.textContent='Please enter a valid email address.';status.className='form-status error';$('contactFrom').focus();return;}if(!data.profile.email||!/^\S+@\S+\.\S+$/.test(data.profile.email)){status.textContent='The portfolio owner has not set a valid contact email yet. Add one in Customize → Profile.';status.className='form-status error';return;}const body=`From: ${name}\nReply email: ${email}\n\n${message}`;const url=`mailto:${data.profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;status.textContent='Your email app should open with the message ready. Review it and press Send there.';status.className='form-status success';window.location.href=url; }
+      function applyMotion() { document.body.classList.toggle('reduced-motion',data.settings.motion===false);if(data.settings.motion===false){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}else observeReveals(); }
+      let observer; function observeReveals() { if(!('IntersectionObserver'in window)||data.settings.motion===false){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));return;}if(observer)observer.disconnect();observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal:not(.visible)').forEach(el=>observer.observe(el)); }
+      function bindScroll() { const header=document.querySelector('.site-header');window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>12),{passive:true});const sections=[...document.querySelectorAll('#mainContent > section[data-section]')];if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.main-nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});sections.forEach(s=>io.observe(s));} }
+      function init() { $('yearNow').textContent=new Date().getFullYear();renderAll();bindEvents();bindScroll();observeReveals();applyMotion(); }
+      init();
+    })();
+  </script>
+</body>
+</html>

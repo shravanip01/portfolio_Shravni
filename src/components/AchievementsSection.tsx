@@ -1,55 +1,95 @@
-import { Award, ExternalLink } from 'lucide-react';
-import { portfolioConfig } from '../config/portfolio';
+import { ArrowUpRight, Award } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { usePortfolio } from '../context/ThemeContext';
+import { EditorialCard, SectionHeader, useMotionPreset } from './EditorialUI';
 
-/**
- * Renders verified achievements supplied in portfolioConfig.achievements.
- * Remains hidden when no verified achievements have been provided.
- */
 export function AchievementsSection() {
-  if (portfolioConfig.achievements.length === 0) {
+  const { config, sections } = usePortfolio();
+  const meta = sections.find((s) => s.id === 'experience');
+  const motionPreset = useMotionPreset();
+
+  // Automatically hide this section when no information has been added
+  if (config.experienceAndAchievements.length === 0) {
     return null;
   }
 
   return (
-    <section id="achievements" className="relative border-t border-white/5 py-20 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-10">
-          <p className="font-mono text-xs font-medium tracking-[0.2em] text-[#6366F1] uppercase">
-            Milestones
-          </p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-[#F8FAFC] sm:text-4xl">
-            Achievements &amp; Credentials.
-          </h2>
-        </div>
+    <section id="experience" className="py-20 md:py-28">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <SectionHeader
+          eyebrow={meta?.eyebrow ?? '05 · Milestones'}
+          heading={meta?.heading ?? 'Experience &'}
+          accentWord={meta?.accentWord ?? 'Achievements'}
+          description={meta?.description}
+        />
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {portfolioConfig.achievements.map((item) => (
-            <article
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {config.experienceAndAchievements.map((item, idx) => (
+            <motion.div
               key={item.id}
-              className="rounded-2xl border border-white/10 bg-[#0D1425]/85 p-6"
+              initial={{ opacity: 0, y: motionPreset.initialY }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{
+                duration: motionPreset.duration,
+                delay: Math.min(idx * 0.08, 0.25),
+              }}
             >
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#A855F7]">
-                  <Award className="h-3.5 w-3.5" />
-                  {item.category}
-                </span>
-                {item.date && <span className="font-mono text-xs text-[#94A3B8]">{item.date}</span>}
-              </div>
-              <h3 className="mt-3 text-base font-semibold text-[#F8FAFC]">{item.title}</h3>
-              <p className="mt-1 text-xs font-medium text-[#A5B4FC]">{item.issuer}</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">{item.description}</p>
-              {item.credentialUrl && (
-                <a
-                  href={item.credentialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[#6366F1] hover:underline"
-                >
-                  <span>Verify Credential</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
-            </article>
+              <EditorialCard interactive className="p-6 h-full flex flex-col justify-between gap-4">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
+                      style={{
+                        backgroundColor: 'var(--bg-accent-soft)',
+                        color: 'var(--text-primary)',
+                      }}
+                    >
+                      <Award size={12} />
+                      {item.type}
+                    </span>
+                    <span
+                      className="text-xs"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {item.period}
+                    </span>
+                  </div>
+
+                  <h3
+                    className="font-display text-xl font-medium"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    {item.title}
+                  </h3>
+                  <p
+                    className="text-sm font-medium mt-0.5"
+                    style={{ color: 'var(--accent-secondary)' }}
+                  >
+                    {item.organization}
+                  </p>
+                  <p
+                    className="mt-3 text-sm leading-relaxed"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    {item.description}
+                  </p>
+                </div>
+
+                {item.link && (
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-medium hover:underline pt-2"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    <span>View Credential</span>
+                    <ArrowUpRight size={13} />
+                  </a>
+                )}
+              </EditorialCard>
+            </motion.div>
           ))}
         </div>
       </div>
