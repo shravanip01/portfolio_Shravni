@@ -1,8 +1,6 @@
-# Varad Patil — Developer Portfolio
+# Shravani Patil — Personal Portfolio
 
-> *"Exploring Intelligence. Engineering Possibilities. Building the Future."*
-
-Personal developer portfolio for **Varad Patil** — First-Year Computer Science Engineering (FY CSE) student at **TKIET (Tatyasaheb Kore Institute of Engineering and Technology)**, focused on Python development, artificial intelligence, automation, and intelligent systems.
+A modern, customizable, editorial-inspired personal portfolio website featuring curated pastel themes (**Blush Elegance**, **Lavender Dream**, **Minimal Luxe**), light/dark modes, responsive layouts, interactive project case studies, and a live studio customizer.
 
 ## Tech Stack
 
@@ -10,52 +8,7 @@ Personal developer portfolio for **Varad Patil** — First-Year Computer Science
 - **Styling:** Tailwind CSS v4 (`@tailwindcss/vite`)
 - **Animations:** Framer Motion (`prefers-reduced-motion` aware)
 - **Icons:** Lucide React & custom SVG icons
-- **Visuals:** Interactive 3D-projected HTML5 Canvas neural network (`NeuralSphere`)
-- **Deployment:** Vercel (`vercel.json` security headers)
-
-## Features & Sections
-
-- **Hero Section:** Introduction, focus tags, interactive 3D-projected neural node sphere, social links, and resume download handler.
-- **About Me:** Engineering journey, technical interests, and learning-by-building philosophy.
-- **Technical Skills:** Categorized capabilities across Programming, Artificial Intelligence, Software Development, and Hardware & Embedded Systems (without misleading percentage bars).
-- **Featured Projects:** 6 projects (`FindIt-AI`, `ARIS`, `Spend Guard`, `Smart Hospitality System`, `RemoteOK Python Job Notifier`, and `NovaAI`) with interactive architecture & scope modals, real screenshots where available, and strict private-repository protection.
-- **Innovation Lab:** Ongoing research interests and prototypes (AI Orchestration, AGI Concepts, Personal AI Assistants, Arduino & Embedded Systems, AI Automation).
-- **Education & Contact:** TKIET FY CSE timeline, copyable email (`vsure4554@gmail.com`), and `mailto:` email composer.
-
-## Folder Structure
-
-```text
-├── public/
-│   ├── favicon.svg
-│   └── projects/              # Project screenshots (FindIt-AI & Smart Hospitality)
-├── docs/
-│   └── GITHUB_PROFILE_README.md
-├── src/
-│   ├── components/
-│   │   ├── AboutSection.tsx
-│   │   ├── AchievementsSection.tsx
-│   │   ├── ContactSection.tsx
-│   │   ├── EducationSection.tsx
-│   │   ├── Footer.tsx
-│   │   ├── HeroSection.tsx
-│   │   ├── InnovationLabSection.tsx
-│   │   ├── Navbar.tsx
-│   │   ├── NeuralSphere.tsx
-│   │   ├── ProjectModal.tsx
-│   │   ├── ProjectsSection.tsx
-│   │   ├── ProjectVisual.tsx
-│   │   ├── SkillsSection.tsx
-│   │   └── SocialIcons.tsx
-│   ├── config/
-│   │   └── portfolio.ts       # Centralized portfolio data & placeholders
-│   ├── App.tsx
-│   ├── index.css
-│   └── main.tsx
-├── index.html
-├── package.json
-├── vercel.json
-└── vite.config.ts
-```
+- **Standalone Option:** `premium-aesthetic-portfolio.html` (single-file version)
 
 ## Local Development
 
@@ -78,23 +31,16 @@ npm.cmd run dev
 npm.cmd run build
 ```
 
-Or double-click `run-portfolio.bat` in the project root.
+## Customization
 
-## Configuration
+- **Centralized Config:** Edit `src/config/portfolio.ts` to update personal info, bio, skills, projects, education, experience/achievements, and default theme settings.
+- **Live Studio Customizer:** Click **Customize** in the top navigation bar to preview themes, light/dark mode, custom colors, font pairings, section visibility, and section order in real time.
 
-All personal links, project details, and optional resume/achievement fields are managed in `src/config/portfolio.ts`:
+## GitHub Pages Deployment
 
-- **Resume PDF:** Place your resume at `public/resume.pdf`, set `profile.resumeUrl: '/resume.pdf'`, and set `profile.isResumePlaceholder: false`.
-- **Achievements:** Add verified entries to `portfolioConfig.achievements` (hidden automatically while empty).
+This repository includes `.github/workflows/deploy.yml` to automatically build and deploy the `dist/` bundle to GitHub Pages on every push to `main`:
 
-## Deployment (Vercel)
-
-1. Push this repository to GitHub.
-2. Import the repository in [Vercel](https://vercel.com/new).
-3. Keep the default **Vite** preset (`Build Command`: `npm run build`, `Output Directory`: `dist`) and deploy.
-
-## Connect
-
-- **GitHub:** [github.com/V-dev0369](https://github.com/V-dev0369)
-- **LinkedIn:** [linkedin.com/in/varad-patil369](https://www.linkedin.com/in/varad-patil369/)
-- **Email:** [vsure4554@gmail.com](mailto:vsure4554@gmail.com)
+1. Push the `main` branch to GitHub.
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Once the workflow completes, your site will be live at `https://shravanip01.github.io/portfolio_Shravni/`.
