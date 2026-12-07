@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fff9f5" />
-  <meta name="description" content="A thoughtful, creative personal portfolio. Explore selected work, skills, education and ways to connect." />
-  <title>Your Name — Personal Portfolio</title>
+  <meta name="description" content="Shravani Patil — FY CSE Student at TKIET, AI Learner, and Aspiring Technology Innovator. Explore ARIES, learning interests, education, and ways to connect." />
+  <title>Shravani Patil — Personal Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
@@ -216,6 +216,13 @@
     .interest-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 25px; }
     .interest-list span { border: 1px solid var(--line); background: var(--bg); color: var(--muted); border-radius: 999px; padding: 9px 14px; font-size: 11px; }
     .personal-board { min-height: 330px; position: relative; padding: 30px; background: var(--surface-2); border-radius: 48% 48% 25px 25px; display: grid; place-items: center; }
+    .exploring-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 48px; }
+    .exploring-card { padding: 24px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); transition: transform .25s ease, box-shadow .25s ease; }
+    .exploring-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-soft); }
+    .exploring-card span { color: var(--primary-strong); font-size: 10px; letter-spacing: .15em; text-transform: uppercase; font-weight: 700; }
+    .exploring-card h3 { margin: 8px 0 6px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .exploring-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .status-badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); color: var(--primary-strong); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
     .board-card { width: 78%; padding: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); transform: rotate(-5deg); }
     .board-card small { color: var(--primary-strong); text-transform: uppercase; letter-spacing: .16em; font-size: 9px; }
     .board-card p { margin: 11px 0 0; font-family: var(--serif); font-size: clamp(22px, 3vw, 31px); line-height: 1.25; }
@@ -375,6 +382,7 @@
       .project-cover { min-height: 240px; }
       .experience-grid { grid-template-columns: 1fr; }
       .personal-board { min-height: 290px; max-width: 520px; margin: 0 auto; width: 100%; }
+      .exploring-grid { grid-template-columns: 1fr; margin-top: 32px; }
       .contact-box { padding: 28px 22px; }
       .footer-wrap { flex-wrap: wrap; }
     }
@@ -415,8 +423,8 @@
   <header class="site-header" id="top">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Go to homepage">
-        <span class="brand-mark" id="brandMark">Y.</span>
-        <span class="brand-copy"><strong id="brandName">Your Name</strong><small>personal portfolio</small></span>
+        <span class="brand-mark" id="brandMark">SP</span>
+        <span class="brand-copy"><strong id="brandName">Shravani Patil</strong><small>personal portfolio</small></span>
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Work</a><a href="#education">Education</a><a href="#contact">Contact</a>
@@ -433,18 +441,18 @@
     <section class="hero" id="home" data-section="home">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <div class="hero-kicker"><span class="spark">✳</span><span id="heroKicker">A little creative, a little curious</span></div>
-          <h1 class="serif"><span class="line" id="heroLineOne">Hello, I'm</span><span class="line italic" id="heroName">Your Name.</span></h1>
-          <p class="hero-subtitle" id="heroTitle">Creative Developer & Curious Mind</p>
-          <p class="hero-description" id="heroIntro">I enjoy turning thoughtful ideas into meaningful digital experiences, with a balance of creativity, clarity and a little bit of curiosity.</p>
+          <div class="hero-kicker"><span class="spark">✳</span><span id="heroKicker">Shravani Patil · FY CSE at TKIET</span></div>
+          <h1 class="serif"><span class="line" id="heroLineOne">Exploring Technology. Learning AI.</span><span class="line italic" id="heroName">Building the Future.</span></h1>
+          <p class="hero-subtitle" id="heroTitle">FY CSE Student | AI Learner | Aspiring Technology Innovator</p>
+          <p class="hero-description" id="heroIntro">I'm Shravani Patil, a first-year Computer Science and Engineering student at TKIET. I'm passionate about Artificial Intelligence, learning prompt engineering, exploring emerging technologies and transforming creative ideas into meaningful projects.</p>
           <div class="hero-actions"><a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#contact">Let's connect <span aria-hidden="true">♡</span></a></div>
-          <div class="hero-meta"><span>Open to new ideas</span><i class="meta-dot"></i><span id="heroLocation">Based wherever creativity takes me</span></div>
+          <div class="hero-meta"><span>Computer Science &amp; Engineering (FY)</span><i class="meta-dot"></i><span id="heroLocation">TKIET · Aspiring Technology Innovator</span></div>
         </div>
         <div class="hero-art reveal" aria-label="Profile image area">
           <div class="art-sticker" aria-hidden="true">✳</div>
-          <div class="floating-note note-one"><small>Currently</small><strong id="floatingNow">Creating & learning</strong></div>
-          <div class="portrait-shell"><div class="portrait-inner" id="portraitInner"><div class="portrait-placeholder"><span class="monogram" id="portraitMonogram">Y.</span><small>Add your portrait in Customize</small></div></div></div>
-          <div class="floating-note note-two"><small>My approach</small><strong>Curious by nature ♡</strong></div>
+          <div class="floating-note note-one"><small>Currently</small><strong id="floatingNow">Exploring AI &amp; ARIES</strong></div>
+          <div class="portrait-shell"><div class="portrait-inner" id="portraitInner"><div class="portrait-placeholder"><span class="monogram" id="portraitMonogram">SP</span><small>Add your portrait in Customize</small></div></div></div>
+          <div class="floating-note note-two"><small>My focus</small><strong>FY CSE · AI Learner ♡</strong></div>
         </div>
       </div>
       <div class="hero-scroll"><i></i> scroll to explore <i></i></div>
@@ -459,7 +467,7 @@
 
     <section class="section skills-section" id="skills" data-section="skills">
       <div class="container skills-layout">
-        <div class="skills-intro reveal"><span class="eyebrow">Things I work with</span><h2 class="serif">My little <span class="italic">toolkit.</span></h2><p>A growing collection of skills, tools and ways of thinking. Edit these to reflect what you genuinely know and enjoy.</p><div class="skills-ornament" aria-hidden="true">&</div></div>
+        <div class="skills-intro reveal"><span class="eyebrow">Skills &amp; learning</span><h2 class="serif">Learning <span class="italic">interests.</span></h2><p>Areas I am actively learning and exploring as a first-year Computer Science &amp; Engineering student.</p><div class="skills-ornament" aria-hidden="true">&</div></div>
         <div class="skill-groups reveal" id="skillGroups"></div>
       </div>
     </section>
@@ -484,9 +492,16 @@
     </section>
 
     <section class="section personal-section" id="personal" data-section="personal">
-      <div class="container personal-wrap">
-        <div class="personal-copy reveal"><span class="eyebrow">Beyond the screen</span><h2 class="serif">A few things that make me <span class="italic">me.</span></h2><p id="personalBody">I believe a good creative life has room for curiosity outside the work too. These are a few interests, experiments and little reminders that keep me inspired.</p><div class="interest-list" id="interestList"></div></div>
-        <div class="personal-board reveal"><span class="board-flower" aria-hidden="true">✿</span><div class="board-card"><small>A note to self</small><p id="personalQuote">Stay curious. Make things with care. Leave room for wonder.</p></div></div>
+      <div class="container">
+        <div class="personal-wrap">
+          <div class="personal-copy reveal"><span class="eyebrow">Currently exploring</span><h2 class="serif">Curiosity in <span class="italic">motion.</span></h2><p id="personalBody">I believe a strong engineering journey starts with curiosity—learning AI fundamentals, practicing structured prompt engineering, and exploring emerging technologies.</p><div class="interest-list" id="interestList"></div></div>
+          <div class="personal-board reveal"><span class="board-flower" aria-hidden="true">✿</span><div class="board-card"><small>A note to self</small><p id="personalQuote">Stay curious. Keep learning. Turn thoughtful ideas into meaningful projects.</p></div></div>
+        </div>
+        <div class="exploring-grid reveal" id="exploringGrid">
+          <article class="exploring-card"><span>01 · Exploring</span><h3>Artificial Intelligence</h3><p>Exploring AI concepts and applications.</p></article>
+          <article class="exploring-card"><span>02 · Learning</span><h3>Prompt Engineering</h3><p>Learning structured communication with AI systems.</p></article>
+          <article class="exploring-card"><span>03 · Innovating</span><h3>Technology &amp; Innovation</h3><p>Exploring engineering ideas and emerging technologies.</p></article>
+        </div>
       </div>
     </section>
 
@@ -561,7 +576,7 @@
         <div class="custom-field"><label for="editNow">Currently doing</label><input id="editNow" type="text" maxlength="70" /></div>
         <h3 class="panel-title">Skills & categories</h3>
         <div class="custom-list" id="skillEditor"></div>
-        <div class="add-form"><h4>Add a skill</h4><div class="custom-field"><label for="newSkillGroup">Category</label><select id="newSkillGroup"><option>Programming</option><option>Web development</option><option>Tools & technology</option><option>Creative</option><option>People skills</option></select></div><div class="custom-field"><label for="newSkillName">Skill name</label><input id="newSkillName" placeholder="e.g. TypeScript" maxlength="40" /></div><button class="btn btn-primary" id="addSkill" type="button">Add skill +</button></div>
+        <div class="add-form"><h4>Add a skill</h4><div class="custom-field"><label for="newSkillGroup">Category</label><select id="newSkillGroup"><option>Artificial Intelligence</option><option>Prompt Engineering</option><option>Technical Interests</option><option>Programming</option><option>Tools &amp; technology</option></select></div><div class="custom-field"><label for="newSkillName">Skill or learning interest</label><input id="newSkillName" placeholder="e.g. Python Basics" maxlength="40" /></div><button class="btn btn-primary" id="addSkill" type="button">Add skill +</button></div>
         <h3 class="panel-title">Education</h3><div class="custom-list" id="educationEditor"></div>
         <div class="add-form"><h4>Add education</h4><div class="custom-field"><label for="newEduDegree">Qualification / degree</label><input id="newEduDegree" placeholder="e.g. Bachelor's degree" maxlength="90" /></div><div class="custom-field"><label for="newEduSchool">Institution</label><input id="newEduSchool" placeholder="Institution name" maxlength="100" /></div><div class="custom-field"><label for="newEduDate">Year / duration</label><input id="newEduDate" placeholder="2024 — 2028" maxlength="40" /></div><div class="custom-field"><label for="newEduDesc">Details (optional)</label><input id="newEduDesc" placeholder="Relevant focus or details" maxlength="180" /></div><button class="btn btn-primary" id="addEducation" type="button">Add education +</button></div>
         <h3 class="panel-title">Experience & achievements</h3><div class="custom-list" id="experienceEditor"></div>
@@ -592,26 +607,89 @@
     <div class="panel-footer"><small>Changes save automatically on this device.</small><button class="reset-btn" id="resetPortfolio" type="button">Reset all edits</button><button class="btn btn-primary" id="doneCustomizer" type="button">Done ✓</button></div>
   </aside>
 
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><article class="project-modal"><div class="modal-top" id="modalTop"><button class="modal-close" id="closeProjectModal" aria-label="Close project details">×</button><div class="modal-cover-title serif" id="modalCoverTitle">Project title</div></div><div class="modal-content"><span class="eyebrow" id="modalCategory">Project category</span><h2 id="modalTitle">Project title</h2><p id="modalDescription"></p><div class="detail-grid"><div class="detail-block"><h4>Problem & objective</h4><p id="modalProblem"></p></div><div class="detail-block"><h4>Key features</h4><p id="modalFeatures"></p></div><div class="detail-block"><h4>Tools & technologies</h4><p id="modalTech"></p></div><div class="detail-block"><h4>Challenges & learnings</h4><p id="modalChallenges"></p></div></div><div class="modal-links" id="modalLinks"></div></div></article></div>
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><article class="project-modal"><div class="modal-top" id="modalTop"><button class="modal-close" id="closeProjectModal" aria-label="Close project details">×</button><div class="modal-cover-title serif" id="modalCoverTitle">Project title</div></div><div class="modal-content"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="eyebrow" id="modalCategory">Project category</span><span class="status-badge" id="modalStatus" style="display:none"></span></div><h2 id="modalTitle">Project title</h2><p id="modalDescription"></p><div class="detail-grid"><div class="detail-block"><h4>Problem Statement</h4><p id="modalProblem"></p></div><div class="detail-block"><h4>Objective</h4><p id="modalObjective"></p></div><div class="detail-block"><h4>Proposed Solution</h4><p id="modalSolution"></p></div><div class="detail-block"><h4>Working Concept</h4><p id="modalConcept"></p></div><div class="detail-block"><h4>Technologies Used</h4><p id="modalTech"></p></div><div class="detail-block"><h4>Development Progress</h4><p id="modalProgress"></p></div><div class="detail-block"><h4>Challenges</h4><p id="modalChallenges"></p></div><div class="detail-block"><h4>Future Scope</h4><p id="modalFuture"></p></div></div><div class="modal-links" id="modalLinks"></div></div></article></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (() => {
       'use strict';
-      const STORAGE_KEY = 'aestheticPortfolioStudio.v1';
+      const STORAGE_KEY = 'shravaniPortfolioStudio.v2';
       const defaultData = {
-        profile: { name: 'Your Name', title: 'Creative Developer & Curious Mind', kicker: 'A little creative, a little curious', intro: 'I enjoy turning thoughtful ideas into meaningful digital experiences, with a balance of creativity, clarity and a little bit of curiosity.', location: 'Based wherever creativity takes me', currently: 'Creating & learning', email: 'hello@example.com', linkedin: '', github: '', instagram: '', photo: '', photoName: '', resume: '', resumeName: '' },
-        about: { lead: "I'm a creative thinker who loves learning, building and finding thoughtful ways to solve everyday problems.", body: 'This space is where I bring together the things I care about: ideas worth exploring, details worth refining and experiences that make technology feel a little more human. I\'m always learning, experimenting and looking for the next interesting challenge.', quote: 'Good work comes from curiosity, intention and the courage to keep exploring.', facts: [['What I value','Curiosity & craft'],['What I enjoy','Ideas into reality'],['My mindset','Always learning'],['My north star','Meaningful work']] },
+        profile: {
+          name: 'Shravani Patil',
+          title: 'FY CSE Student | AI Learner | Aspiring Technology Innovator',
+          kicker: 'Shravani Patil · FY CSE at TKIET',
+          intro: "I'm Shravani Patil, a first-year Computer Science and Engineering student at TKIET. I'm passionate about Artificial Intelligence, learning prompt engineering, exploring emerging technologies and transforming creative ideas into meaningful projects.",
+          location: 'TKIET · Computer Science and Engineering (FY)',
+          currently: 'Exploring AI & ARIES',
+          email: 'hello@example.com',
+          linkedin: '',
+          github: 'https://github.com/shravanip01',
+          instagram: '',
+          photo: '',
+          photoName: '',
+          resume: '',
+          resumeName: ''
+        },
+        about: {
+          lead: "I'm a first-year Computer Science and Engineering student at TKIET with a growing interest in Artificial Intelligence, technology and innovation.",
+          body: "Currently, I'm learning the fundamentals of AI and basic prompt engineering. I enjoy exploring new technologies, experimenting with ideas and developing practical solutions. I'm also working on ARIES, a space debris disposal project currently under development. My goal is to continuously learn, develop technical skills and turn innovative ideas into meaningful projects.",
+          quote: 'Good work comes from curiosity, intention and the courage to keep exploring.',
+          facts: [
+            ['Institution', 'TKIET'],
+            ['Branch & Year', 'CSE · First Year (FY)'],
+            ['Learning Focus', 'AI & Prompt Engineering'],
+            ['Ongoing Project', 'ARIES (In Development)']
+          ]
+        },
         skills: [
-          { name: 'Programming', items: [] },
-          { name: 'Web development', items: [] },
-          { name: 'Tools & technology', items: [] },
-          { name: 'Creative & people skills', items: [] }
+          {
+            name: 'Artificial Intelligence',
+            items: ['Exploring AI fundamentals', 'Learning AI applications', 'Understanding intelligent systems']
+          },
+          {
+            name: 'Prompt Engineering',
+            items: ['Basic Prompt Engineering', 'Structured prompt writing', 'AI-assisted workflows']
+          },
+          {
+            name: 'Technical Interests',
+            items: ['Space Technology', 'Software Development', 'Emerging Technologies', 'Engineering Innovation']
+          }
         ],
-        projects: [],
-        education: [],
+        projects: [
+          {
+            id: 'aries-space-debris',
+            title: 'ARIES — Space Debris Disposal System',
+            category: 'Space Technology / Engineering',
+            status: 'IN DEVELOPMENT',
+            description: "ARIES is an ongoing project focused on the concept of space debris disposal. The project explores engineering-oriented approaches to addressing the growing challenge of debris in Earth's orbit.",
+            tech: ['Space Technology', 'Engineering Design', 'Editable Placeholder'],
+            problem: '[Editable Placeholder] Addressing the growing accumulation of orbital debris in Earth\'s orbit and its risks to satellites and space missions.',
+            objective: '[Editable Placeholder] Explore practical, engineering-oriented approaches for safe and sustainable space debris disposal.',
+            proposedSolution: '[Editable Placeholder] Add your proposed system architecture and disposal approach here.',
+            workingConcept: '[Editable Placeholder] Add your working concept and operational flow once finalized.',
+            progress: 'IN DEVELOPMENT — Ongoing concept exploration and design.',
+            challenges: '[Editable Placeholder] Document engineering, feasibility, and orbital challenges as development continues.',
+            futureScope: '[Editable Placeholder] Add upcoming milestones, prototypes, or research goals.',
+            github: '',
+            demo: '',
+            image: ''
+          }
+        ],
+        education: [
+          {
+            degree: 'Undergraduate Engineering — Currently Pursuing',
+            school: 'TKIET · Computer Science and Engineering (CSE)',
+            date: 'First Year (FY)',
+            description: 'Building a strong foundation in Computer Science and Engineering while exploring Artificial Intelligence, prompt engineering, and technology innovation.'
+          }
+        ],
         experience: [],
-        personal: { body: 'I believe a good creative life has room for curiosity outside the work too. These are a few interests, experiments and little reminders that keep me inspired.', quote: 'Stay curious. Make things with care. Leave room for wonder.', interests: ['Creative experiments','Learning something new','Good design','Little adventures'] },
+        personal: {
+          body: 'I believe a strong engineering journey starts with curiosity—learning AI fundamentals, practicing structured prompt engineering, and exploring emerging technologies.',
+          quote: 'Stay curious. Keep learning. Turn thoughtful ideas into meaningful projects.',
+          interests: ['Artificial Intelligence', 'Prompt Engineering', 'Space Technology', 'Emerging Technologies']
+        },
         settings: { theme: 'blush', mode: 'light', motion: true, design: {bodyFont:'DM Sans',headingFont:'Playfair Display',fontScale:100,radius:24}, customColors: {}, sections: { home: true, about: true, skills: true, projects: true, education: true, experience: true, personal: true, contact: true }, order: ['home','about','skills','projects','education','experience','personal','contact'] }
       };
       const clone = obj => JSON.parse(JSON.stringify(obj));
@@ -645,8 +723,8 @@
         document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===data.settings.theme)); document.documentElement.style.scrollBehavior=data.settings.motion===false?'auto':'smooth';
       }
       function renderProfile() {
-        const p=data.profile; document.title=`${p.name||'Your Name'} — Personal Portfolio`; $('brandName').textContent=p.name||'Your Name'; $('brandMark').textContent=(initials(p.name).slice(0,1)||'Y')+'.'; $('heroName').textContent=(p.name||'Your Name')+'.'; $('heroTitle').textContent=p.title||'Creative Developer'; $('heroKicker').textContent=p.kicker||'A little creative, a little curious'; $('heroIntro').textContent=p.intro||''; $('heroLocation').textContent=p.location||''; $('floatingNow').textContent=p.currently||'Creating & learning'; $('footerName').textContent=p.name||'Your Name'; $('contactEmailText').textContent=p.email||'Add your email'; $('contactEmail').href=p.email?`mailto:${p.email}`:'#'; $('portraitMonogram').textContent=initials(p.name).slice(0,1)+'.';
-        const old=$('portraitPhoto'); if(old) old.remove(); if(p.photo) { const img=document.createElement('img'); img.id='portraitPhoto'; img.alt=`Portrait of ${p.name||'portfolio owner'}`; img.src=p.photo; $('portraitInner').appendChild(img); }
+        const p=data.profile; document.title=`${p.name||'Shravani Patil'} — Personal Portfolio`; $('brandName').textContent=p.name||'Shravani Patil'; $('brandMark').textContent=initials(p.name||'Shravani Patil'); $('heroTitle').textContent=p.title||'FY CSE Student | AI Learner | Aspiring Technology Innovator'; $('heroKicker').textContent=p.kicker||`${p.name||'Shravani Patil'} · FY CSE at TKIET`; $('heroIntro').textContent=p.intro||''; $('heroLocation').textContent=p.location||''; $('floatingNow').textContent=p.currently||'Exploring AI & ARIES'; $('footerName').textContent=p.name||'Shravani Patil'; $('contactEmailText').textContent=p.email||'Add your email'; $('contactEmail').href=p.email?`mailto:${p.email}`:'#'; $('portraitMonogram').textContent=initials(p.name||'Shravani Patil');
+        const old=$('portraitPhoto'); if(old) old.remove(); if(p.photo) { const img=document.createElement('img'); img.id='portraitPhoto'; img.alt=`Portrait of ${p.name||'Shravani Patil'}`; img.src=p.photo; $('portraitInner').appendChild(img); }
       }
       function renderAbout() { $('aboutLead').textContent=data.about.lead; $('aboutBody').textContent=data.about.body; $('aboutQuote').textContent=data.about.quote; $('aboutFacts').innerHTML=(data.about.facts||[]).map(([k,v])=>`<div class="fact-card"><span>${esc(k)}</span><strong>${esc(v)}</strong></div>`).join(''); }
       const skillIcons=['⌘','◇','✳','♡','↗','✿'];
@@ -654,7 +732,7 @@
       function projectArt(project) { if(project.image) return `<img class="project-image" src="${project.image}" alt="${esc(project.title)} project preview" />`; return `<div class="cover-art" aria-hidden="true"><div class="cover-top"><span class="cover-dots"><i></i><i></i><i></i></span><span class="cover-label">A closer look</span></div><div class="cover-line wide"></div><div class="cover-line mid"></div><div class="cover-line" style="width:67%"></div><div class="cover-metrics"><span></span><span></span><span></span></div></div><span class="cover-orbit">✳</span>`; }
       function renderProjects() {
         const cats=['All',...new Set(data.projects.map(p=>p.category||'Other'))]; $('projectFilters').innerHTML=cats.map((c,i)=>`<button class="filter-btn ${i===0?'active':''}" data-filter="${esc(c)}">${esc(c)}</button>`).join('');
-        $('projectGrid').innerHTML=data.projects.length?data.projects.map((p,i)=>`<article class="project-card" data-project-card data-category="${esc(p.category||'Other')}"><div class="project-cover">${projectArt(p)}</div><div class="project-content"><div class="project-meta"><span>${esc(p.category||'Project')}</span><span>0${i+1} / ${String(data.projects.length).padStart(2,'0')}</span></div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="project-bottom"><div class="tech-list">${(p.tech||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div><button class="project-open" data-open-project="${esc(p.id)}" aria-label="View details for ${esc(p.title)}">↗</button></div></div></article>`).join(''):'<div class="empty-state"><strong>Your next idea belongs here.</strong>Add your first project from the Customize panel to bring this section to life.</div>';
+        $('projectGrid').innerHTML=data.projects.length?data.projects.map((p,i)=>`<article class="project-card" data-project-card data-category="${esc(p.category||'Other')}"><div class="project-cover">${projectArt(p)}</div><div class="project-content"><div class="project-meta"><span>${esc(p.category||'Project')}</span>${p.status?`<span class="status-badge">${esc(p.status)}</span>`:`<span>0${i+1} / ${String(data.projects.length).padStart(2,'0')}</span>`}</div><h3>${esc(p.title)}</h3><p>${esc(p.description)}</p><div class="project-bottom"><div class="tech-list">${(p.tech||[]).slice(0,3).map(t=>`<span>${esc(t)}</span>`).join('')}</div><button class="project-open" data-open-project="${esc(p.id)}" aria-label="View details for ${esc(p.title)}">↗</button></div></div></article>`).join(''):'<div class="empty-state"><strong>Your next idea belongs here.</strong>Add your first project from the Customize panel to bring this section to life.</div>';
       }
       function renderEducation() { $('educationTimeline').innerHTML=data.education.length?data.education.map(e=>`<article class="timeline-item"><span class="timeline-date">${esc(e.date||'Year not set')}</span><h3>${esc(e.degree)}</h3><div class="institution">${esc(e.school)}</div>${e.description?`<p>${esc(e.description)}</p>`:''}</article>`).join(''):'<article class="timeline-item"><span class="timeline-date">Your timeline</span><h3>Add your education</h3><div class="institution">Your school, college or learning journey</div><p>Open Customize → Content to add qualifications and dates. This placeholder is only a prompt, not a claimed qualification.</p></article>'; }
       function renderExperience() { const has=data.experience.length>0; $('experience').classList.toggle('hidden-section',!has||!data.settings.sections.experience); $('experienceGrid').innerHTML=data.experience.map(e=>`<article class="experience-card"><span>${esc(e.date||'Milestone')}</span><h3>${esc(e.title)}</h3><div class="institution">${esc(e.org||'')}</div><p>${esc(e.description||'')}</p></article>`).join(''); }
@@ -725,7 +803,7 @@
         const project={id:`p-${Date.now()}-${Math.random().toString(16).slice(2,6)}`,title,category:$('newProjectCategory').value.trim()||'Other',description,tech:$('newProjectTech').value.split(',').map(x=>x.trim()).filter(Boolean),problem:$('newProjectProblem').value.trim()||'Add the problem this project aims to solve.',features:$('newProjectFeatures').value.trim()||'Add the key features of this project.',challenges:$('newProjectChallenges').value.trim()||'Add the challenges and learnings from this project.',github:safeUrl($('newProjectGithub').value),demo:safeUrl($('newProjectDemo').value),image:''};
         const file=$('newProjectImage').files[0];const finish=()=>{data.projects.unshift(project);['newProjectTitle','newProjectCategory','newProjectDesc','newProjectTech','newProjectProblem','newProjectFeatures','newProjectChallenges','newProjectGithub','newProjectDemo','newProjectImage'].forEach(id=>$(id).value='');saveData();renderProjects();hydrateEditor();toast('Project added to your portfolio.');};if(file)readFile(file,r=>{project.image=r;finish();});else finish();
       }
-      function openProject(id) { const p=data.projects.find(x=>x.id===id);if(!p)return;$('modalCategory').textContent=p.category||'Project';$('modalTitle').textContent=p.title;$('modalCoverTitle').textContent=p.title;$('modalDescription').textContent=p.description;$('modalProblem').textContent=p.problem||'—';$('modalFeatures').textContent=p.features||'—';$('modalTech').textContent=(p.tech||[]).join(', ')||'—';$('modalChallenges').textContent=p.challenges||'—';$('modalTop').style.backgroundImage=p.image?`linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15)),url("${p.image}")`:'';$('modalTop').style.backgroundSize='cover';$('modalTop').style.backgroundPosition='center';$('modalLinks').innerHTML=[p.github?`<a class="btn btn-outline" href="${safeUrl(p.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:'',p.demo?`<a class="btn btn-primary" href="${safeUrl(p.demo)}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>`:''].join('');$('projectModal').classList.add('open');document.body.classList.add('no-scroll');$('closeProjectModal').focus(); }
+      function openProject(id) { const p=data.projects.find(x=>x.id===id);if(!p)return;$('modalCategory').textContent=p.category||'Project';const st=$('modalStatus');if(p.status){st.textContent=p.status;st.style.display='inline-flex';}else{st.style.display='none';}$('modalTitle').textContent=p.title;$('modalCoverTitle').textContent=p.title;$('modalDescription').textContent=p.description;$('modalProblem').textContent=p.problem||'—';$('modalObjective').textContent=p.objective||'—';$('modalSolution').textContent=p.proposedSolution||p.features||'—';$('modalConcept').textContent=p.workingConcept||'—';$('modalTech').textContent=(p.tech||[]).join(', ')||'—';$('modalProgress').textContent=p.progress||p.status||'—';$('modalChallenges').textContent=p.challenges||'—';$('modalFuture').textContent=p.futureScope||'—';$('modalTop').style.backgroundImage=p.image?`linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,.15)),url("${p.image}")`:'';$('modalTop').style.backgroundSize='cover';$('modalTop').style.backgroundPosition='center';$('modalLinks').innerHTML=[p.github?`<a class="btn btn-outline" href="${safeUrl(p.github)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:'',p.demo?`<a class="btn btn-primary" href="${safeUrl(p.demo)}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>`:''].join('');$('projectModal').classList.add('open');document.body.classList.add('no-scroll');$('closeProjectModal').focus(); }
       function closeProject() { $('projectModal').classList.remove('open');document.body.classList.remove('no-scroll');$('modalTop').style.backgroundImage=''; }
       function handleContact(e) { e.preventDefault();const form=e.currentTarget,status=$('formStatus'),name=$('contactName').value.trim(),email=$('contactFrom').value.trim(),subject=$('contactSubject').value.trim(),message=$('contactMessage').value.trim();const validEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);if(!name||!email||!subject||!message){status.textContent='Please complete every field before preparing your email.';status.className='form-status error';return;}if(!validEmail){status.textContent='Please enter a valid email address.';status.className='form-status error';$('contactFrom').focus();return;}if(!data.profile.email||!/^\S+@\S+\.\S+$/.test(data.profile.email)){status.textContent='The portfolio owner has not set a valid contact email yet. Add one in Customize → Profile.';status.className='form-status error';return;}const body=`From: ${name}\nReply email: ${email}\n\n${message}`;const url=`mailto:${data.profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;status.textContent='Your email app should open with the message ready. Review it and press Send there.';status.className='form-status success';window.location.href=url; }
       function applyMotion() { document.body.classList.toggle('reduced-motion',data.settings.motion===false);if(data.settings.motion===false){document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}else observeReveals(); }
